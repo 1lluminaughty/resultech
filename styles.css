@@ -299,18 +299,12 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
 }
 .hero__cta{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:2.6rem; }
 
-.hero__proof{ margin-top:5rem; }
-.hero__proof-label{
-  display:block; margin-bottom:.9rem;
-  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--muted-2);
+/* Das Versprechen steht für sich, ohne Etikett: ein Satz, kein Kasten */
+.hero__promise{
+  margin:3.4rem 0 0; max-width:62ch;
+  color:var(--ink-2); font-size:1rem; text-wrap:balance;
 }
-.hero__logos{
-  display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem;
-  margin:0; padding:0; list-style:none;
-  font-size:.94rem; font-weight:500; color:var(--ink-2);
-}
-.hero__logos .sep{ color:var(--muted-2); font-weight:400; }
+.hero__promise b{ color:var(--ink); font-weight:700; }
 
 .hero__scroll{
   position:absolute; left:50%; bottom:2.2rem; translate:-50% 0;
@@ -324,6 +318,8 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
   animation:trickle 2.6s linear infinite;
 }
 @keyframes trickle{ from{background-position:0 -100%} to{background-position:0 100%} }
+/* Auf niedrigen Bildschirmen reicht der Hero-Inhalt bis an den Scrollhinweis */
+@media (max-height:720px){ .hero__scroll{ display:none; } }
 
 /* ══════════════════════ SHOWCASE ══════════════════════ */
 .showcase{ position:relative; height:460vh; background:rgba(255,255,255,.42); }
@@ -946,7 +942,7 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
   margin:0; padding:0; list-style:none;
 }
 .levers__chips li{
-  display:flex; flex-direction:column; gap:.2rem;
+  display:flex; flex-direction:column; gap:.45rem;
   padding:1.5rem 1.4rem;
   background:var(--card); border:1px solid var(--line);
   border-radius:var(--r-2); box-shadow:var(--sh-1);
@@ -954,9 +950,10 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
 }
 .levers__chips li:hover{ transform:translateY(-3px); box-shadow:var(--sh-2); }
 .levers__chips b{
-  font-size:1.9rem; font-weight:800; line-height:1; letter-spacing:-.04em;
+  font-size:1.14rem; font-weight:700; line-height:1.2; letter-spacing:-.02em;
+  text-wrap:balance;
 }
-.levers__chips span{ font-size:.84rem; color:var(--muted); }
+.levers__chips span{ font-size:.9rem; line-height:1.45; color:var(--muted); }
 
 /* ══════════════════════ LEISTUNGEN ══════════════════════ */
 .services{ padding:clamp(5rem,10vh,8rem) 0; border-top:1px solid var(--line); background:rgba(255,255,255,.42); }
@@ -1123,7 +1120,7 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
   :root{ --lw:min(96vw, calc((100svh - 330px) * 1.18)); }
   .nav__links{ display:none; }
   .hero{ padding:7rem 0 5rem; }
-  .hero__proof{ margin-top:3rem; }
+  .hero__promise{ margin-top:2.4rem; }
   .showcase{ height:340vh; }
   /* Titel, Gerät und Umschalter als kompakte Gruppe mittig statt auseinandergezogen */
   .showcase__sticky{ padding-top:5.6rem; justify-content:center; }
