@@ -42,17 +42,16 @@
      verhindert eine Wiederholung, wenn man von einer Unterseite
      zurück auf die Startseite navigiert.
 
-     Das Intro hält den Inhalt nicht auf. Ablauf in Millisekunden:
-       0    Icon-Blöcke bauen sich gestaffelt auf
-     100    die Wortmarke schiebt sich daneben
-     250    der Hero kaskadiert ein, noch unter dem Schleier
-     300    die Marke wandert auf die gemessene Position des echten
-            Nav-Logos (FLIP-Technik)
-     540    der Schleier blendet aus. Die Marke hat die Bildmitte dann
-            verlassen und kreuzt die Überschrift nicht.
-     750    Marke und Nav-Logo tauschen, das Intro ist weg
-     Die Überschrift ist damit nach rund 0,75 s lesbar. revealHero
-     wird weiter unten in Abschnitt 2 gesetzt. */
+     Ablauf in Millisekunden:
+        0   die vier Icon-Blöcke setzen sich gestaffelt zusammen
+      950   das Icon rutscht nach links, die Wortmarke blendet ein
+     1550   das fertige Lockup steht kurz
+     1900   die Marke schrumpft und wandert auf die gemessene Position
+            des echten Nav-Logos (FLIP-Technik)
+     2550   sie landet: der Schleier blendet aus, der Hero kaskadiert
+            in genau diesem Moment ein
+     2950   Marke und Nav-Logo tauschen, das Intro ist weg
+     revealHero wird weiter unten in Abschnitt 2 gesetzt. */
   const preloader = document.getElementById('preloader');
   let preloaderActive = false;
   let revealHero = null;
@@ -67,20 +66,25 @@
       try { sessionStorage.setItem('resultech-intro-seen', '1'); } catch (e) { /* dann eben jedes Mal */ }
       root.classList.add('intro');
 
-      const WORD_AT  = 100;                 // Wortmarke schiebt sich neben das Icon
-      const HERO_AT  = 250;                 // Hero kaskadiert unter dem Schleier ein
-      const LAND_AT  = 300;                 // Marke wandert zum Nav-Logo
-      const LAND_DUR = 420;                 // muss zu .preloader__mark in styles.css passen
-      const OUT_AT   = 540;                 // Schleier blendet aus
-      const DONE_AT  = LAND_AT + LAND_DUR + 30;
+      // Die Dauern müssen zu den Übergängen unter .preloader in styles.css passen.
+      const BLOCKS   = 950;                 // vier Icon-Blöcke fertig gestaffelt
+      const WORD_DUR = 600;                 // Icon rutscht, Wort blendet ein
+      const HOLD     = 350;                 // komplettes Lockup steht kurz
+      const LAND_AT  = BLOCKS + WORD_DUR + HOLD;
+      const LAND_DUR = 650;                 // Marke wandert zum Nav-Logo
+      const OUT_AT   = LAND_AT + LAND_DUR;
+      const OUT_DUR  = 300;                 // Schleier blendet aus
+      const DONE_AT  = OUT_AT + OUT_DUR + 100;
 
       requestAnimationFrame(() => requestAnimationFrame(() => {
         preloader.classList.add('is-blocks');
       }));
-      setTimeout(() => preloader.classList.add('is-word'), WORD_AT);
+      setTimeout(() => preloader.classList.add('is-word'), BLOCKS);
 
-      setTimeout(() => { if (revealHero) revealHero(); }, HERO_AT);
-      setTimeout(() => preloader.classList.add('is-out'), OUT_AT);
+      setTimeout(() => {
+        preloader.classList.add('is-out');
+        if (revealHero) revealHero();
+      }, OUT_AT);
 
       setTimeout(() => {
         const mark = preloader.querySelector('.preloader__mark');
