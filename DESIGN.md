@@ -114,7 +114,7 @@ Icon-Kächelchen über jeder Überschrift, „Trusted by"-Leisten.
 - Zwei Schriften: Manrope für alles Gelesene, IBM Plex Mono für alles Gezählte
 - Enges negatives Tracking in Headlines (−0.032 bis −0.042em)
 - Fast flach im Ruhezustand; Tiefe ist eine Antwort auf Interaktion
-- Keine einzige Bilddatei — alle Grafiken sind Inline-SVG oder CSS
+- Keine Bilder auf den Seiten — alle Grafiken sind Inline-SVG oder CSS
 
 ## Colors
 
@@ -364,8 +364,9 @@ untereinander.
   bestehenden Rhythmus.
 - **Do** `prefers-reduced-motion` bei jeder neuen Bewegung mitbedenken — das
   System tut es bereits an seiner aufwendigsten Stelle.
-- **Do** Grafiken als Inline-SVG oder CSS bauen. Das Projekt hat bewusst keine
-  einzige Bilddatei.
+- **Do** Grafiken als Inline-SVG oder CSS bauen. Auf den Seiten selbst gibt es
+  bewusst keine Bilddatei; einzige Ausnahme ist das Vorschaubild `og.png` für
+  geteilte Links.
 
 ### Don't:
 

@@ -10,6 +10,9 @@ blog/index.html           Blog-Übersicht
 blog/<artikel>.html       je ein Artikel
 impressum.html            Anbieterkennzeichnung
 datenschutz.html          Datenschutzerklärung
+404.html                  Fehlerseite, von GitHub Pages automatisch ausgeliefert
+robots.txt, sitemap.xml   Hinweise für Suchmaschinen
+og.png                    Vorschaubild beim Teilen (1200×630)
 brand/                    Logo-Vorlagen (SVG)
 fonts/                    Manrope und IBM Plex Mono, lokal
 ```
@@ -84,7 +87,12 @@ Abhängigkeiten, die veralten.
    chronologisch absteigend.
 5. Optional in `index.html` in der Sektion `.journal` die älteste der drei Teaser-Karten
    austauschen.
-6. Am Ende jedes Artikels stehen unter „Weiterlesen" zwei Verweise auf andere Beiträge.
+6. Im `<head>` des neuen Artikels den Block „Teilen und Suchmaschinen" anpassen:
+   `canonical` und `og:url` (die neue Adresse), `og:title`, `og:description`,
+   `article:published_time` sowie `headline`, `description`, `datePublished` und
+   `mainEntityOfPage` in den strukturierten Daten.
+7. In `sitemap.xml` eine Zeile für den Artikel ergänzen.
+8. Am Ende jedes Artikels stehen unter „Weiterlesen" zwei Verweise auf andere Beiträge.
    Die pflegt man mit.
 
 ### Bausteine im Lauftext
@@ -159,4 +167,14 @@ gehören dort nicht hinein.
   nach `document.fonts.ready` neu gemessen.
 * Läuft `main.js` nicht, blendet sich alles, was sonst beim Scrollen erscheint,
   nach zwei Sekunden per CSS von selbst ein (`reveal-safe` in `styles.css`).
-* Bilder gibt es keine: alle Grafiken sind Inline-SVG oder CSS.
+* Auf den Seiten selbst gibt es keine Bilder: alle Grafiken sind Inline-SVG oder
+  CSS. Einzige Bilddatei neben den Favicons ist `og.png`, das Vorschaubild für
+  geteilte Links. Es wurde einmalig aus einer lokalen HTML-Vorlage gerendert und
+  muss nur neu entstehen, wenn sich die Hero-Überschrift ändert.
+* Die kanonischen Adressen stehen im `<head>` jeder Seite und in `sitemap.xml`
+  (`/` und `/blog/` ohne `index.html`). Die internen Links nennen `index.html`
+  weiterhin ausdrücklich, damit die Seite auch per Doppelklick lokal funktioniert.
+* `404.html` erscheint unter beliebigen Adressen, auch in Unterordnern. Deshalb
+  sind dort alle Pfade absolut (`/styles.css`, `/index.html`). Lokal per
+  Doppelklick geöffnet, findet sie ihr Stylesheet nicht; über
+  `python3 -m http.server` schon.
