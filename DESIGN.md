@@ -1,0 +1,403 @@
+---
+name: resultech
+description: Warmes Papier, ruhige Flächen, Farbe ausschließlich dort, wo ein Power-Platform-Produkt gemeint ist.
+colors:
+  paper: "#FBFBF9"
+  card: "#FFFFFF"
+  tint: "#F4F4F1"
+  tint-2: "#EEEFEB"
+  ink: "#101215"
+  ink-2: "#3D4147"
+  muted: "#6B7076"
+  muted-2: "#697079"
+  muted-3: "#9AA0A7"
+  line: "rgba(16,18,21,.09)"
+  line-2: "rgba(16,18,21,.17)"
+  bi: "#8B6B03"
+  bi-pure: "#F2C811"
+  flow: "#2563EB"
+  flow-pure: "#3E7BFA"
+  apps: "#9333EA"
+  apps-pure: "#B267E6"
+  fabric: "#0B7E68"
+  fabric-pure: "#2FD3AE"
+  pos: "#0D8F76"
+  neg: "#C2453A"
+typography:
+  display:
+    fontFamily: "Manrope, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(2.6rem, 6.4vw, 5.2rem)"
+    fontWeight: 800
+    lineHeight: 1.03
+    letterSpacing: "-0.042em"
+  headline:
+    fontFamily: "Manrope, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(2rem, 4.2vw, 3.3rem)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.032em"
+  title:
+    fontFamily: "Manrope, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(1.5rem, 2.3vw, 1.95rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.034em"
+  body:
+    fontFamily: "Manrope, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(15px, 1.02vw, 17px)"
+    fontWeight: 400
+    lineHeight: 1.62
+    letterSpacing: "-0.002em"
+  label:
+    fontFamily: "IBM Plex Mono, ui-monospace, SF Mono, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.14em"
+rounded:
+  sm: "10px"
+  md: "16px"
+  lg: "26px"
+  pill: "999px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.pill}"
+    padding: "0.85em 1.5em"
+  button-primary-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.card}"
+  button-ghost:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.85em 1.5em"
+  card-service:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "clamp(1.8rem, 3vw, 2.6rem)"
+  card-mock:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "8px"
+    padding: "0.8em 0.9em"
+  chip:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink-2}"
+    rounded: "7px"
+    padding: "0.6em 0.8em"
+  eyebrow:
+    textColor: "{colors.muted}"
+    typography: "{typography.label}"
+---
+
+# Design System: resultech
+
+## Overview
+
+**Creative North Star: „Die ruhige Werkbank"**
+
+Das Werkzeug tritt zurück, das Ergebnis liegt vorn. Die Oberfläche verhält sich
+wie eine aufgeräumte Werkbank: warmes Papier als Fläche, alles Gebaute liegt
+reinweiß und klar abgesetzt darauf, und nichts drängt sich vor die Sache. Das
+ist keine Zurückhaltung aus Vorsicht, sondern die visuelle Entsprechung der
+Positionierung — wer Übergabe verspricht, darf sich nicht unentbehrlich
+inszenieren.
+
+Der Ton ist warm, handwerklich und konkret. Das Off-White (`#FBFBF9`) ist kein
+Grau, sondern Papier; das Near-Black (`#101215`) ist kein Schwarz, sondern
+Druckfarbe. Beides ist minimal ins Warme gezogen, und genau diese Abweichung von
+den reinen Werten trägt den handwerklichen Eindruck. Großzügige Radien und
+weiche, fast unsichtbare Schatten machen Flächen greifbar, ohne sie zu
+dramatisieren.
+
+Die härteste Regel des Systems ist eine Farbregel: Die Fläche bleibt neutral.
+Farbe erscheint ausschließlich dort, wo ein konkretes Power-Platform-Produkt
+gemeint ist. Dadurch wird Farbe zur Information statt zur Dekoration — vier
+Produkte, vier Farben, kein fünfter Ton. Ausdrücklich abgelehnt ist die Optik
+der SaaS-Startup-Landingpage: lila-blaue Verläufe, Karten in Karten,
+Icon-Kächelchen über jeder Überschrift, „Trusted by"-Leisten.
+
+**Key Characteristics:**
+
+- Warmes Off-White als Grund, Reinweiß ausschließlich für Aufliegendes
+- Farbe nur als Produktzuordnung, nie als Schmuck
+- Zwei Schriften: Manrope für alles Gelesene, IBM Plex Mono für alles Gezählte
+- Enges negatives Tracking in Headlines (−0.032 bis −0.042em)
+- Fast flach im Ruhezustand; Tiefe ist eine Antwort auf Interaktion
+- Keine einzige Bilddatei — alle Grafiken sind Inline-SVG oder CSS
+
+## Colors
+
+Eine neutrale Papierfläche, auf der vier Produktfarben als einzige Buntwerte
+erscheinen — jede in zwei Ausprägungen, weil der reine Markenton auf Weiß zu
+hell für Text wäre.
+
+### Primary
+
+- **Druckfarbe** (`{colors.ink}`): Der tragende Textwert und die Füllung des
+  primären Buttons. Ein ins Blaugraue gezogenes Near-Black, nie reines Schwarz.
+- **Warmes Papier** (`{colors.paper}`): Der Seitengrund. Alles Übrige liegt
+  darauf.
+
+### Secondary
+
+Die vier Produktfarben. Sie sind keine Markenfarben von resultech, sondern
+Zuordnungen — ihre Bedeutung ist die Zugehörigkeit zu einem Microsoft-Produkt.
+
+- **Power-BI-Gold** (`{colors.bi}` für Text, `{colors.bi-pure}` für Flächen):
+  Alles, was Power BI zuzuordnen ist — Kategorie-Labels, Diagrammbalken,
+  Farbschleier.
+- **Automate-Blau** (`{colors.flow}` / `{colors.flow-pure}`): Power Automate,
+  Flow-Schritte, Prozessdarstellungen.
+- **Apps-Violett** (`{colors.apps}` / `{colors.apps-pure}`): Power Apps,
+  Formular- und App-Mockups.
+- **Fabric-Türkis** (`{colors.fabric}` / `{colors.fabric-pure}`): Microsoft
+  Fabric, Datenfundament, Semantic Model.
+
+### Neutral
+
+- **Zweite Textstufe** (`{colors.ink-2}`): Leadtexte und alles, was unter einer
+  Überschrift steht, ohne Fließtext zu sein.
+- **Gedämpft** (`{colors.muted}`, `{colors.muted-2}`): Fließtext in
+  Nebenrollen, Meta-Zeilen, Datumsangaben.
+- **Mockup-Grau** (`{colors.muted-3}`): **Ausschließlich** in den App-Mockups,
+  die eine verkleinerte Screenshot-Optik nachstellen. Erreicht nur 2,6:1 und ist
+  damit kein zulässiger Textwert auf der Seite selbst.
+- **Papiertöne** (`{colors.tint}`, `{colors.tint-2}`): Abgesetzte Flächen
+  innerhalb heller Bereiche.
+- **Linien** (`{colors.line}`, `{colors.line-2}`): Trennung und Rahmen. Als
+  Alpha-Werte auf Tinte definiert, damit sie sich dem Untergrund anpassen.
+
+### Tertiary
+
+- **Positiv** (`{colors.pos}`) und **Negativ** (`{colors.neg}`): Zahlenwerte in
+  Auf- und Abwärtsrichtung innerhalb der Mockups. Kein Einsatz in der
+  Seitennavigation oder in Meldungen.
+
+### Named Rules
+
+**Die Farbe-gleich-Produkt-Regel.** Ein Buntwert erscheint ausschließlich dort,
+wo ein konkretes Power-Platform-Produkt gemeint ist. Erscheint Farbe irgendwo
+sonst, ist es ein Fehler — nicht eine Geschmacksfrage. Prüftest: Zu jedem
+farbigen Element auf der Seite muss sich in einem Satz sagen lassen, welches
+Produkt es meint.
+
+**Die Zwei-Werte-Regel.** Jede Produktfarbe existiert doppelt. `--x` für alles,
+was gelesen werden muss (Text, Linien, Icons); `--x-pure` für Balken, Ringe und
+Farbschleier. Ein `--x-pure` hinter Text ist immer falsch.
+
+**Die Kein-fünfter-Ton-Regel.** Es gibt vier Produkte und damit vier Farben. Ein
+neuer Buntwert wird nur mit einem neuen Produkt eingeführt, nie für einen neuen
+Anlass.
+
+## Typography
+
+**Display Font:** Manrope (mit `-apple-system`, `Segoe UI`, `sans-serif`)
+**Body Font:** Manrope — dieselbe Familie über die gesamte Hierarchie
+**Label/Mono Font:** IBM Plex Mono (mit `ui-monospace`, `SF Mono`, `monospace`)
+
+**Character:** Eine einzige Groteske trägt alles Gelesene, von der Hero-Zeile
+bis zur Fußnote; die Hierarchie entsteht über Gewicht, Größe und Tracking, nicht
+über einen Schriftwechsel. Daneben steht IBM Plex Mono als zweite Stimme, und
+sie hat eine klare Zuständigkeit: alles, was gezählt, datiert oder etikettiert
+ist. Der Wechsel zur Mono signalisiert „Messwert", nicht „technisch".
+
+### Hierarchy
+
+- **Display** (800, `clamp(2.6rem, 6.4vw, 5.2rem)`, 1.03): Ausschließlich
+  Hero-Zeilen. Das aggressive Tracking von −0.042em ist bei dieser Größe kein
+  Effekt, sondern optische Korrektur.
+- **Headline** (700, `clamp(2rem, 4.2vw, 3.3rem)`, 1.08): Sektionsüberschriften.
+  Mit `text-wrap: balance` gesetzt, damit Zeilen nicht als Einzelwort brechen.
+- **Title** (700, `clamp(1.5rem, 2.3vw, 1.95rem)`, 1.1): Leistungs- und
+  Schrittkarten.
+- **Body** (400, `clamp(15px, 1.02vw, 17px)`, 1.62): Fließtext. Maßhaltend
+  begrenzt — Leadtexte auf 44ch, Hero-Lede auf 53ch, Schritttexte auf 62ch.
+- **Label** (400, 0.72rem, +0.14em, Versalien, Mono): Eyebrows, Kategorien,
+  Datumsangaben, Zahlen in Mockups.
+
+### Named Rules
+
+**Die Unterstrich-Regel.** Betonung innerhalb einer Überschrift ist ein
+Unterstrich — nie Kursiv, nie Farbe. Das `<em>` wird auf `font-style: normal`
+zurückgesetzt, auf Gewicht 800 gehoben und mit einer Unterstreichung in 0.06em
+Stärke und 0.22 Deckkraft versehen. Kursive Headlines gibt es in diesem System
+nicht.
+
+**Die Mono-gleich-Messwert-Regel.** IBM Plex Mono erscheint nur, wo etwas
+gezählt, datiert oder etikettiert wird. Fließtext in Mono ist immer falsch.
+
+**Die Tracking-folgt-Größe-Regel.** Je größer der Grad, desto enger das
+Tracking: −0.042em im Display, −0.032em in Headlines, −0.002em im Fließtext,
+und ins Positive umgekehrt bei Labels (+0.14em).
+
+## Layout
+
+Ein einzelner zentrierter Textkorpus von maximal 1180px (`--wrap`), der auf
+kleinen Bildschirmen über `width: min(1180px, calc(100% - 2.6rem))` einen
+konstanten Randabstand von 1.3rem je Seite behält. Kein mehrspaltiges Raster als
+Grundordnung — Spalten entstehen lokal in Karten- und Schrittlisten.
+
+Der vertikale Rhythmus ist nicht auf eine feste Skala getaktet, sondern durchweg
+viewport-relativ per `clamp()` gesetzt; Sektionsköpfe halten
+`clamp(3rem, 6vh, 4.5rem)` Abstand zu ihrem Inhalt. Textblöcke sind konsequent
+in `ch` begrenzt statt in Pixeln, damit die Zeilenlänge unabhängig von der
+Schriftgröße stimmt.
+
+Zwei Umbruchpunkte: **1020px** (mehrspaltige Bereiche fallen zusammen) und
+**760px** (Navigation und Kartenraster gehen in die Einspaltigkeit). Die
+Mockup-Inhalte skalieren über Container-Query-Einheiten (`cqw`) mit Innenmaßen
+in `em`, wodurch ein Bildschirminhalt als Ganzes mitwächst statt umzubrechen.
+
+## Elevation & Depth
+
+Das System ist **fast flach**. Im Ruhezustand liegt auf Karten nur
+`0 1px 2px rgba(16,18,21,.05)` — an der Wahrnehmungsschwelle, gerade genug, um
+Reinweiß vom Papier zu trennen. Spürbare Tiefe ist ausschließlich eine Antwort
+auf Interaktion: Beim Hover hebt sich das Element und der Schatten wächst auf
+die zweite Stufe.
+
+Getragen wird die Trennung im Ruhezustand nicht vom Schatten, sondern vom
+Zusammenspiel aus Reinweiß auf warmem Off-White und einer 1px-Linie in 9 %
+Tinte. Die dritte Schattenstufe ist für ein einziges Element reserviert.
+
+### Shadow Vocabulary
+
+- **Ruhe** (`0 1px 2px rgba(16,18,21,.05), 0 1px 1px rgba(16,18,21,.03)`):
+  Der Grundzustand aller Karten und Buttons.
+- **Antwort** (`0 2px 6px rgba(16,18,21,.04), 0 14px 32px -14px rgba(16,18,21,.14)`):
+  Hover und Fokus. Der weite, negativ gespreizte zweite Wert erzeugt den Anhub.
+- **Bühne** (`0 40px 80px -32px rgba(16,18,21,.32), 0 8px 20px -12px rgba(16,18,21,.12)`):
+  Nur für das 3D-Laptop-Modell im Showcase. Kein anderes Element trägt sie.
+
+### Named Rules
+
+**Die Ruhe-zuerst-Regel.** Flächen sind im Ruhezustand nahezu schattenlos.
+Wächst ein Schatten, dann als Reaktion auf den Nutzer — nie, um Wichtigkeit zu
+behaupten.
+
+## Shapes
+
+Zwei getrennte Formsprachen, streng nach Funktion getrennt: **Interaktives ist
+vollrund, Flächiges ist gerundet-rechteckig.**
+
+Buttons laufen mit `999px` zu echten Pillen aus. Flächen benutzen eine
+dreistufige Radienskala — 10px für kleine Elemente, 16px für mittlere Container,
+26px für die großen Leistungskarten. Innerhalb der Mockups fällt die Skala auf
+`em`-basierte Werte (0.5em, 0.45em), damit die verkleinerte Screenshot-Optik
+proportional bleibt.
+
+Rahmen sind durchgehend 1px in Alpha-Tinte statt in einem festen Grau, damit sie
+sich dem Untergrund anpassen. Es gibt keine gestrichelten oder doppelten
+Rahmen.
+
+### Named Rules
+
+**Die Pillen-Regel.** Vollrund heißt anklickbar. Ein `999px`-Radius auf einem
+nicht-interaktiven Element ist falsch, und ein Button mit eckigem Radius ebenso.
+
+## Components
+
+Der Grundcharakter ist **ruhig und griffig**: großzügige Innenmaße, ein weicher
+Anhub um 2px beim Hover, lange Übergänge (0.35–0.5s) auf einer eigenen
+Beschleunigungskurve (`cubic-bezier(.22,.61,.24,1)`). Nichts klickt hart, nichts
+springt.
+
+### Buttons
+
+- **Shape:** Vollrunde Pille (`999px`), Innenmaß `0.85em 1.5em`, Schrift 0.92rem
+  in Gewicht 600.
+- **Primary:** Druckfarbe als Fläche, Weiß als Schrift, Rahmen in derselben
+  Tinte. Trägt die Ruhe-Schattenstufe.
+- **Ghost:** Reinweiß als Fläche, Druckfarbe als Schrift, 1px-Linie in 17 %
+  Tinte.
+- **Hover:** Anhub um 2px (`translateY(-2px)`), Schatten wächst auf die
+  Antwort-Stufe. Ein enthaltener Pfeil (`.btn__arrow`) wandert dabei 4px nach
+  rechts — die Bewegung geht in Leserichtung weiter, nicht zurück.
+- **Fokus:** **Nicht definiert.** Das System hat aktuell keine
+  `:focus-visible`-Behandlung; es gilt die Browser-Vorgabe. Das ist eine Lücke
+  im dokumentierten Stand, keine Designentscheidung.
+
+### Cards / Containers
+
+- **Corner Style:** 26px bei Leistungskarten, 16px bei mittleren Containern.
+- **Background:** Reinweiß auf warmem Papier.
+- **Shadow Strategy:** Ruhe-Stufe im Grundzustand, Antwort-Stufe beim Hover
+  (siehe Elevation & Depth).
+- **Border:** 1px in 9 % Tinte.
+- **Internal Padding:** `clamp(1.8rem, 3vw, 2.6rem)` — skaliert mit dem
+  Viewport statt in festen Stufen.
+- **Isolation:** `isolation: isolate` plus `overflow: hidden`, damit farbige
+  Schleier innerhalb der Karte bleiben.
+
+### Chips
+
+- **Style:** Reinweiß, 1px-Linie in 8 % Tinte, 0.45em Radius, Schrift 0.82em in
+  Gewicht 500, zweite Textstufe.
+- **State:** Erscheinen animiert (`chipIn`, 0.5s) mit Einflug von 8px aus der
+  Linken. Ein Chip ist hier Anzeige, kein Filter — es gibt keinen
+  Selected-Zustand.
+
+### Navigation
+
+- **Style:** Fixiert am oberen Rand, im Ausgangszustand vollständig
+  transparent. Ab dem Scrollen (`.stuck`) legt sich Weiß mit 72 % Deckkraft
+  darunter, mit `backdrop-filter: blur(14px) saturate(150%)` und einer
+  Unterkante in 9 % Tinte.
+- **Typography:** 0.92rem, Gewicht 500, zweite Textstufe.
+- **Hover:** Eine 1.5px-Unterstreichung in Druckfarbe wächst über 0.35s von
+  Breite 0 auf volle Breite — von links, nicht aus der Mitte.
+- **Mobile:** Unter 760px geht die Leiste in die Einspaltigkeit.
+
+### Signature Component: das CSS-3D-Laptop-Modell
+
+Das prägendste Element der Seite und ihr einziger Träger der Bühnen-Schattenstufe.
+Echtes CSS-3D über `transform-style: preserve-3d` — keine Bilder, keine Videos,
+keine Bibliothek. Deckel und Basis sind getrennte Flächen mit
+`backface-visibility: hidden`; der geschlossene Zustand liegt bei −108°, weil der
+Deckel parallel zur liegenden Basis stehen muss und erst jenseits von 90° die
+Außenseite zum Betrachter zeigt.
+
+Der Aufklappwinkel ist an den Scrollfortschritt der Showcase-Sektion gekoppelt:
+0–24 % öffnet, 24–96 % wechselt die vier Produktbildschirme durch. Bei
+`prefers-reduced-motion` steht das Gerät offen, der Sticky-Effekt entfällt, und
+die Bildschirme wechseln nur noch über die Schalter.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** jede Farbe rechtfertigen. Zu jedem Buntwert muss sich in einem Satz
+  sagen lassen, welches Produkt er meint.
+- **Do** `--x` für Lesbares und `--x-pure` für Flächen und Diagramme verwenden.
+- **Do** Textblöcke in `ch` begrenzen (44ch für Leadtexte, 62ch für Fließtext),
+  nicht in Pixeln.
+- **Do** Betonung in Überschriften als Unterstrich setzen, mit `font-style`
+  zurück auf `normal`.
+- **Do** neue Abstände per `clamp()` viewport-relativ setzen, passend zum
+  bestehenden Rhythmus.
+- **Do** `prefers-reduced-motion` bei jeder neuen Bewegung mitbedenken — das
+  System tut es bereits an seiner aufwendigsten Stelle.
+- **Do** Grafiken als Inline-SVG oder CSS bauen. Das Projekt hat bewusst keine
+  einzige Bilddatei.
+
+### Don't:
+
+- **Don't** einen fünften Buntwert einführen. Vier Produkte, vier Farben.
+- **Don't** `--muted-3` (`#9AA0A7`) außerhalb der Mockups für Text verwenden —
+  es erreicht nur 2,6:1 und verfehlt WCAG AA.
+- **Don't** Karten in Karten schachteln, Icon-Kächelchen über Überschriften
+  setzen oder lila-blaue Verläufe einsetzen. Die SaaS-Startup-Landingpage ist
+  die bestätigte Anti-Referenz.
+- **Don't** Schatten benutzen, um Wichtigkeit zu behaupten. Tiefe ist eine
+  Antwort auf Interaktion.
+- **Don't** die Bühnen-Schattenstufe (`--sh-3`) auf ein anderes Element als das
+  Laptop-Modell legen.
+- **Don't** Fließtext in IBM Plex Mono setzen.
+- **Don't** `margin` an `<p>` innerhalb von `.prose` setzen — die Absatzabstände
+  regelt `.prose > * + *`, und ein eigenes Margin hebt die Regel auf.
+- **Don't** `width`, `height`, `padding` oder `margin` animieren. Das System
+  bewegt `transform` und `opacity`.

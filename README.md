@@ -8,7 +8,13 @@ styles.css                komplettes Design (auch Blog)
 main.js                   Navigation, Reveals, Laptop-/Karussell, Lesefortschritt
 blog/index.html           Blog-Übersicht
 blog/<artikel>.html       je ein Artikel
+impressum.html            Anbieterkennzeichnung
+datenschutz.html          Datenschutzerklärung
+brand/                    Logo-Vorlagen (SVG)
+fonts/                    Manrope und IBM Plex Mono, lokal
 ```
+
+Sieben HTML-Seiten. Nav und Footer sind in jeder dupliziert.
 
 ## Lokal ansehen
 
@@ -22,9 +28,9 @@ Im Projektordner ausführen, dann http://localhost:4321 öffnen.
 
 ## Veröffentlichen
 
-Den Ordnerinhalt in das Web-Root hochladen (`index.html`, `styles.css`, `main.js`,
-`blog/`) — mehr ist nicht nötig. Bei Netlify oder Vercel
-genügt es, den Ordner hineinzuziehen; ein Build-Kommando ist nicht erforderlich.
+GitHub Pages veröffentlicht den Hauptzweig (`main`) direkt unter resultech.de;
+die Domain steht in `CNAME`. Ein Push auf `main` ist damit die Veröffentlichung.
+Ein Build-Kommando gibt es nicht.
 
 ## Designprinzip
 
@@ -37,10 +43,10 @@ für Text wäre:
 
 | Produkt        | Text / Linien        | Flächen / Diagramme       |
 |----------------|----------------------|---------------------------|
-| Power BI       | `--bi` #B08704       | `--bi-pure` #F2C811       |
+| Power BI       | `--bi` #8B6B03       | `--bi-pure` #F2C811       |
 | Power Automate | `--flow` #2563EB     | `--flow-pure` #3E7BFA     |
 | Power Apps     | `--apps` #9333EA     | `--apps-pure` #B267E6     |
-| Fabric         | `--fabric` #0D8F76   | `--fabric-pure` #2FD3AE   |
+| Fabric         | `--fabric` #0B7E68   | `--fabric-pure` #2FD3AE   |
 
 Regel: `--x` für alles, was gelesen werden muss. `--x-pure` für Balken, Ringe und die
 zarten Farbschleier im Hero und im CTA. Keine weiteren Farben einführen.
@@ -50,17 +56,14 @@ Schriften: **Manrope** (400–800; Headlines in 700/800 mit engem Tracking) und
 
 ## Logo
 
-Das Icon liegt als Inline-SVG in jeder HTML-Datei (`.logo__mark`, sowie einmal als
-`.lid__logo` auf der Laptop-Rückseite in `index.html`). Es ist ein **nachgebauter**
-Pfad: das abgerundete Quadrat mit ausgestanztem Dreieck und Eckquadrat, per
-`fill-rule="evenodd"`. Weil die Formen ausgestanzt sind statt weiß gefüllt, funktioniert
-das Icon auf jedem Hintergrund und färbt sich über `currentColor`.
+Die Bildmarke liegt als Inline-SVG in jeder HTML-Datei: `.logo__icon` (vier
+abgerundete Blöcke) und `.logo__word` (Wortmarke als Pfad), zusammengefasst in
+`.logo__lockup`. Es ist die offizielle Vorlage; die Ausgangsdateien liegen in
+`brand/`. Beide Teile färben sich über `currentColor`. Auf der Startseite
+verwendet zusätzlich das Intro (`.preloader`) dieselben Pfade.
 
-Wenn die Original-SVG vorliegt: Datei als `logo.svg` ablegen und den `<svg>`-Block in
-allen fünf HTML-Dateien dagegen tauschen (oder `<img src="logo.svg" alt="">` verwenden —
-dann entfällt allerdings die automatische Farbanpassung). Die Wortmarke ist echter Text
-in Manrope 700 (`.logo__word`); liegt die Originalschrift des Logos vor, gehört sie dort
-hinein.
+Der Abstand zwischen Icon und Wort steht einmal in `:root { --logo-gap }` und
+gilt für Navigation, Footer und Intro.
 
 ## Blog
 
@@ -106,7 +109,7 @@ Die Absatzabstände regelt `.prose > * + *`. Deshalb **kein** `margin` an `p` se
 das überschreibt die Regel und die Absätze kleben aneinander.
 
 Nav und Footer sind in jeder Datei dupliziert — bei einer Änderung an der Navigation
-also in allen fünf HTML-Dateien nachziehen. Ab etwa zwanzig Artikeln lohnt der Umstieg
+also in allen sieben HTML-Dateien nachziehen. Ab etwa zwanzig Artikeln lohnt der Umstieg
 auf einen Generator (Eleventy oder Astro); dann können Kopf und Fuß in ein Layout
 wandern.
 
@@ -114,9 +117,9 @@ wandern.
 
 Der Ablauf ist an den Scrollfortschritt der Sektion `.showcase` gekoppelt:
 
-1. **0 – 24 %** des Scrollwegs: Der Deckel klappt von −72° auf 0° auf, das Gerät wächst
+1. **5 – 26 %** des Scrollwegs: Der Deckel klappt von −108° auf 0° auf, das Gerät wächst
    leicht, der Bildschirm leuchtet auf.
-2. **24 – 96 %**: Die vier Produkt-Screens wechseln durch. Die Schalter unter dem Gerät
+2. **26 – 96 %**: Die vier Produkt-Screens wechseln durch. Die Schalter unter dem Gerät
    springen bei Klick an die passende Scrollposition.
 
 Justierschrauben:
@@ -125,7 +128,7 @@ Justierschrauben:
 |----|-----|
 | `styles.css` → `.showcase { height: 460vh }` | Länge des Scrollwegs. Kleiner = schneller |
 | `styles.css` → `:root { --lw }` | Gerätebreite. Die `vh`-Grenze hält es im Bild |
-| `styles.css` → `:root { --open: -72deg }` | Winkel des geschlossenen Deckels |
+| `styles.css` → `:root { --open: -108deg }` | Winkel des geschlossenen Deckels |
 | `main.js` → `LID_SHUT` | muss zu `--open` passen |
 | `main.js` → `OPEN_END` | Anteil des Scrollwegs für das Aufklappen |
 
