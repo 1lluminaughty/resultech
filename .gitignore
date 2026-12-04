@@ -5,3 +5,9 @@
 
 # macOS
 .DS_Store
+
+# Interner Redaktionsplan, bleibt lokal
+blog/themen.md
+
+# Interne Notizen
+NOTIZEN.md

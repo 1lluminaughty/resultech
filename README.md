@@ -1,6 +1,6 @@
 # resultech.de
 
-Statische Website (HTML/CSS/JS, kein Build-Step, keine Abhängigkeiten außer Google Fonts).
+Statische Website (HTML/CSS/JS, kein Build-Step, keine externen Abhängigkeiten).
 
 ```
 index.html                Startseite
@@ -16,12 +16,9 @@ blog/<artikel>.html       je ein Artikel
 python3 -m http.server 4321
 ```
 
-Im Ordner `/Users/mathias/bi-hub.de` ausführen, dann http://localhost:4321 öffnen.
-Der Verzeichnisname ist noch der alte — inhaltlich steht überall resultech; umbenennen
-kannst du ihn jederzeit, es hängt nichts daran.
+Im Projektordner ausführen, dann http://localhost:4321 öffnen.
 
-`index.html` direkt per Doppelklick funktioniert auch, nur die Google Fonts brauchen
-dann eine Internetverbindung.
+`index.html` direkt per Doppelklick funktioniert auch, die Schriften liegen lokal in `fonts/`.
 
 ## Veröffentlichen
 
@@ -65,18 +62,6 @@ dann entfällt allerdings die automatische Farbanpassung). Die Wortmarke ist ech
 in Manrope 700 (`.logo__word`); liegt die Originalschrift des Logos vor, gehört sie dort
 hinein.
 
-## Was noch ausgetauscht werden muss
-
-* **Kontaktdaten** — `hallo@resultech.de` und `+49 000 000 000` (Platzhalter) in der
-  CTA-Sektion und im Footer jeder Seite.
-* **Referenzen** — das Zitat der „Leitung Controlling" und die Zahlen unter
-  `.voices__stats` sind Beispieltexte. Ebenso die Branchenliste im Hero.
-* **Kennzahlen** — die Werte in `.levers__chips` (318 h, 6 Wochen …) durch eigene
-  belegbare Zahlen ersetzen.
-* **Impressum / Datenschutz** — im Footer als `href="#"` angelegt und zu verlinken.
-* Die Inhalte in den vier Laptop-Screens (Umsätze, Flow-Schritte, Auftragsliste) sind
-  bewusst realistisch erfundene Demo-Daten. Sie stellen keine Kundendaten dar.
-
 ## Blog
 
 Bewusst ohne Generator: jeder Artikel ist eine eigene HTML-Datei. Solange es unter
@@ -119,21 +104,6 @@ Innerhalb von `<div class="prose">` stehen zur Verfügung: `h2`, `h3`, `p`, `ul`
 
 Die Absatzabstände regelt `.prose > * + *`. Deshalb **kein** `margin` an `p` setzen —
 das überschreibt die Regel und die Absätze kleben aneinander.
-
-### Zu den drei bestehenden Artikeln
-
-Sie sind inhaltlich ernst gemeint und fachlich belastbar, aber vor der
-Veröffentlichung solltest du prüfen:
-
-* Die Zahlen im Beispiel zum Rechnungsprozess (240 Rechnungen/Woche, 55 €/h) sind
-  plausible, aber erfundene Werte. Ersetze sie durch einen echten Fall — oder
-  kennzeichne sie als Beispielrechnung.
-* Fabric-Preise und Lizenzgrenzen ändern sich mehrmals im Jahr. Der Artikel nennt
-  deshalb bewusst keine Eurobeträge für Kapazitäten, verweist aber auf „mehrere Hundert
-  Betrachter" als Break-even — das vor Veröffentlichung gegen die aktuelle Preisliste
-  halten.
-* Die Zeile „Aus der Praxis" in der Meta-Zeile kann durch einen Autorennamen ersetzt
-  werden, sobald klar ist, wer zeichnet.
 
 Nav und Footer sind in jeder Datei dupliziert — bei einer Änderung an der Navigation
 also in allen fünf HTML-Dateien nachziehen. Ab etwa zwanzig Artikeln lohnt der Umstieg
