@@ -1,11 +1,20 @@
 /* ============================================================
-   BI HUB — Interaktion
+   resultech — Interaktion
+   0) Intro auf der Startseite
    1) Navigation: Hintergrund ab dem ersten Scrollen
    2) Reveal-Animationen per IntersectionObserver
    3) Showcase: scrollgesteuertes Aufklappen + Produkt-Karussell
    ============================================================ */
 (() => {
   'use strict';
+
+  /* Hebt die CSS-Absicherung auf (styles.css, „reveal-safe"): Ab hier
+     übernimmt das Skript das Einblenden. Kommt es erst an, nachdem die
+     Absicherung schon gegriffen hat, bleibt alles sichtbar und das Intro
+     entfällt, statt den Inhalt noch einmal zu verstecken. */
+  const root = document.documentElement;
+  const late = performance.now() > 1900;
+  root.classList.add('js-ready');
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -27,46 +36,51 @@
     a.hidden = false;
   });
 
-  /* ── 0 · Preloader ──────────────────────────────────────────
+  /* ── 0 · Intro ──────────────────────────────────────────────
      Nur auf der Startseite vorhanden (kein Element auf den
-     Blog-Seiten). Läuft einmal pro Tab-Sitzung: sessionStorage
+     Unterseiten). Läuft einmal pro Tab-Sitzung: sessionStorage
      verhindert eine Wiederholung, wenn man von einer Unterseite
      zurück auf die Startseite navigiert.
 
-     Ablauf: Icon-Blöcke gestaffelt (0,95s) → Icon rutscht links,
-     Wort blendet ein (0,6s) → kurze Pause (0,35s) → die fertige
-     Marke schrumpft und wandert exakt auf die gemessene Position
-     des echten Nav-Logos (FLIP-Technik, 0,65s) → sobald sie dort
-     „landet", blendet der Hintergrund aus (0,3s) und ruft
-     revealHero() auf, damit die Hero-Sektion genau in diesem
-     Moment einkaskadiert statt schon vorher unsichtbar hinter dem
-     Preloader fertig zu sein. revealHero wird weiter unten in
-     Abschnitt 2 gesetzt. */
+     Das Intro hält den Inhalt nicht auf. Ablauf in Millisekunden:
+       0    Icon-Blöcke bauen sich gestaffelt auf
+     100    die Wortmarke schiebt sich daneben
+     250    der Hero kaskadiert ein, noch unter dem Schleier
+     300    die Marke wandert auf die gemessene Position des echten
+            Nav-Logos (FLIP-Technik)
+     540    der Schleier blendet aus. Die Marke hat die Bildmitte dann
+            verlassen und kreuzt die Überschrift nicht.
+     750    Marke und Nav-Logo tauschen, das Intro ist weg
+     Die Überschrift ist damit nach rund 0,75 s lesbar. revealHero
+     wird weiter unten in Abschnitt 2 gesetzt. */
   const preloader = document.getElementById('preloader');
   let preloaderActive = false;
   let revealHero = null;
 
   if (preloader) {
-    const seen = sessionStorage.getItem('resultech-intro-seen');
-    if (reduced || seen) {
+    let seen = null;
+    try { seen = sessionStorage.getItem('resultech-intro-seen'); } catch (e) { /* Speicher gesperrt */ }
+    if (reduced || seen || late) {
       preloader.remove();
     } else {
       preloaderActive = true;
-      sessionStorage.setItem('resultech-intro-seen', '1');
+      try { sessionStorage.setItem('resultech-intro-seen', '1'); } catch (e) { /* dann eben jedes Mal */ }
+      root.classList.add('intro');
 
-      const BLOCKS   = 950;                 // vier Icon-Blöcke fertig gestaffelt
-      const WORD_DUR = 600;                 // Icon rutscht, Wort blendet ein
-      const HOLD     = 350;                 // komplettes Lockup steht kurz
-      const LAND_AT  = BLOCKS + WORD_DUR + HOLD;
-      const LAND_DUR = 650;                 // Marke wandert zum Nav-Logo
-      const OUT_AT   = LAND_AT + LAND_DUR;
-      const OUT_DUR  = 300;                 // Hintergrund blendet aus
-      const DONE_AT  = OUT_AT + OUT_DUR + 100;
+      const WORD_AT  = 100;                 // Wortmarke schiebt sich neben das Icon
+      const HERO_AT  = 250;                 // Hero kaskadiert unter dem Schleier ein
+      const LAND_AT  = 300;                 // Marke wandert zum Nav-Logo
+      const LAND_DUR = 420;                 // muss zu .preloader__mark in styles.css passen
+      const OUT_AT   = 540;                 // Schleier blendet aus
+      const DONE_AT  = LAND_AT + LAND_DUR + 30;
 
       requestAnimationFrame(() => requestAnimationFrame(() => {
         preloader.classList.add('is-blocks');
       }));
-      setTimeout(() => preloader.classList.add('is-word'), BLOCKS);
+      setTimeout(() => preloader.classList.add('is-word'), WORD_AT);
+
+      setTimeout(() => { if (revealHero) revealHero(); }, HERO_AT);
+      setTimeout(() => preloader.classList.add('is-out'), OUT_AT);
 
       setTimeout(() => {
         const mark = preloader.querySelector('.preloader__mark');
@@ -85,11 +99,9 @@
       }, LAND_AT);
 
       setTimeout(() => {
-        preloader.classList.add('is-out');
-        if (revealHero) revealHero();
-      }, OUT_AT);
-
-      setTimeout(() => preloader.classList.add('is-done'), DONE_AT);
+        root.classList.remove('intro');
+        preloader.classList.add('is-done');
+      }, DONE_AT);
     }
   }
 
@@ -126,7 +138,7 @@
   const targets    = document.querySelectorAll('.reveal');
   const heroTargets = document.querySelectorAll('.hero-in');
 
-  if (reduced || !('IntersectionObserver' in window)) {
+  if (reduced || late || !('IntersectionObserver' in window)) {
     targets.forEach(el => el.classList.add('in'));
   } else {
     const io = new IntersectionObserver((entries, obs) => {
