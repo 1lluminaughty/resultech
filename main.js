@@ -3,7 +3,7 @@
    0) Intro auf der Startseite
    1) Navigation: Hintergrund ab dem ersten Scrollen
    2) Reveal-Animationen per IntersectionObserver
-   3) Showcase: scrollgesteuertes Aufklappen + Produkt-Karussell
+   3) Ablauf: scrollgesteuerte Animation Chaos · Ordnung · Übergabe
    ============================================================ */
 (() => {
   'use strict';
@@ -162,89 +162,140 @@
     }
   }
 
-  /* ── 3 · Showcase ───────────────────────────────────────── */
-  const section = document.querySelector('[data-showcase]');
-  if (!section) return;
+  /* ── 3 · Ablauf: Chaos · Ordnung · Übergabe ─────────────────
+     Die Scroll-Animation der Startseite. Der Grundzustand im CSS
+     ist der fertige Ablauf und ohne dieses Skript vollständig
+     lesbar. Erst die Klasse .is-live schaltet die stehende Bühne
+     und die Einzelteile frei. Bei reduzierter Bewegung bleibt es
+     beim Grundzustand. */
+  const section = document.querySelector('[data-ablauf]');
+  if (!section || reduced) return;
 
-  const laptop  = section.querySelector('[data-laptop]');
-  const slides  = [...section.querySelectorAll('[data-slide]')];
-  const ticks   = [...section.querySelectorAll('[data-go]')];
-  const caption = section.querySelector('[data-sc-caption]');
+  const stage  = section.querySelector('[data-stage]');
+  const flow   = section.querySelector('[data-flow]');
+  const list   = section.querySelector('[data-steps]');
+  const steps  = [...list.querySelectorAll('[data-station]')];
+  const titles = [...section.querySelectorAll('[data-act]')];
+  const narrow = matchMedia('(max-width:760px)');
 
-  const LID_SHUT = -108;     // Grad, muss zu --open in styles.css passen
-  const HOLD     = 0.05;     // solange bleibt das Gerät zu, bevor es aufklappt
-  const OPEN_END = 0.26;     // Anteil des Scrollwegs für das Aufklappen
-  const TAIL     = 0.04;     // Puffer am Ende, damit der letzte Slide steht
-  const N        = slides.length;
+  const span   = (p, from, to) => clamp((p - from) / (to - from));
+  const outExp = t => t >= 1 ? 1 : 1 - Math.pow(2, -9 * t);
+  const lerp   = (a, b, t) => a + (b - a) * t;
 
-  const CAPTIONS = [
-    'Power BI · Berichte, die Entscheidungen auslösen',
-    'Power Automate · Prozesse, die ohne Sie weiterlaufen',
-    'Power Apps · Anwendungen für den Arbeitsalltag',
-    'Microsoft Fabric · das Fundament unter allem'
-  ];
-  const IDLE = 'Scrollen Sie weiter — der Rest erklärt sich selbst.';
+  /* Zeitplan über den Scrollweg (0–1) */
+  const START   = 0.10;   // bis hier steht das Chaos
+  const STAGGER = 0.085;  // Versatz von Station zu Station
+  const TRAVEL  = 0.27;   // Dauer, in der die Teile einer Station einfliegen
+  const HANDOVER = 0.70;  // ab hier Akt 3
 
-  let current = -1;
+  const cards = [...section.querySelectorAll('.mess')].map((el, n) => ({
+    el,
+    to: +el.dataset.to,
+    x: +el.dataset.x, y: +el.dataset.y,
+    mx: +(el.dataset.mx ?? el.dataset.x), my: +(el.dataset.my ?? el.dataset.y),
+    r: +el.dataset.r,
+    far: el.dataset.z === '1',
+    order: 0, side: n % 2 ? 1 : -1, on: true
+  }));
+  /* Reihenfolge innerhalb einer Station, für den kleinen Versatz im Stapel */
+  steps.forEach((_, k) => cards.filter(c => c.to === k).forEach((c, j) => { c.order = j; }));
 
-  const setSlide = i => {
-    if (i === current) return;
-    current = i;
-    slides.forEach((s, n) => s.classList.toggle('is-active', n === i));
-    ticks.forEach((t, n) => t.setAttribute('aria-selected', String(n === i)));
+  section.classList.add('is-live');
+
+  /* Lage im Chaos und Ziel im Stapel, jeweils als linke obere Ecke */
+  const layout = () => {
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    const m = narrow.matches;
+    const cs = getComputedStyle(list);
+    const gap = parseFloat(m ? cs.rowGap : cs.columnGap) || 0;
+    /* Solange die fünfte Station fehlt, sitzt die Reihe um einen halben
+       Platz versetzt. offsetLeft/-Top kennen diese Verschiebung nicht. */
+    const offX = m ? 0 : (flow.offsetWidth + gap) / 10;
+    const offY = m ? (flow.offsetHeight + gap) / 10 : 0;
+
+    cards.forEach(c => {
+      const w = c.el.offsetWidth, h = c.el.offsetHeight;
+      c.on = w > 0;
+      if (!c.on) return;
+      const st = steps[c.to];
+      c.cx = (m ? c.mx : c.x) * sw - w / 2;
+      c.cy = (m ? c.my : c.y) * sh - h / 2;
+      c.tx = flow.offsetLeft + st.offsetLeft + st.offsetWidth  / 2 + offX - w / 2;
+      c.ty = flow.offsetTop  + st.offsetTop  + st.offsetHeight / 2 + offY - h / 2;
+      /* Am Ziel so klein, dass das Teil in die Station passt */
+      c.fit = Math.min(.86, (st.offsetWidth * .86) / w, (st.offsetHeight * .8) / h);
+      const dx = c.tx - c.cx, dy = c.ty - c.cy, len = Math.hypot(dx, dy) || 1;
+      const amp = Math.min(m ? 46 : 96, len * .24) * c.side;
+      c.nx = -dy / len * amp; c.ny = dx / len * amp;     // Bogen quer zur Flugrichtung
+    });
   };
 
-  let label = null;
-  const setCaption = text => {
-    if (!caption || text === label) return;
-    label = text;
-    caption.textContent = text;
-  };
-
-  /* Bei reduzierter Bewegung: Gerät offen, Wechsel nur über die Schalter */
-  if (reduced) {
-    laptop.style.setProperty('--open', '0deg');
-    laptop.style.setProperty('--zoom', '1');
-    laptop.classList.add('is-lit');
-    setSlide(0);
-    setCaption(CAPTIONS[0]);
-    ticks.forEach((t, i) => t.addEventListener('click', () => {
-      setSlide(i);
-      setCaption(CAPTIONS[i]);
-    }));
-    return;
-  }
-
-  /* Scrollgesteuerte Animation */
   let ticking = false;
 
   const frame = () => {
     ticking = false;
-
     const rect  = section.getBoundingClientRect();
     const range = rect.height - innerHeight;
     if (range <= 0) return;
 
-    const p = clamp(-rect.top / range);
+    const p = clamp(-rect.top / range);              // Fortschritt auf der Bühne
+    const q = clamp(1 - rect.top / innerHeight);     // Einlauf, bevor die Bühne steht
 
-    /* Phase 1 — Deckel aufklappen */
-    const o = smooth(clamp((p - HOLD) / (OPEN_END - HOLD)));
-    laptop.style.setProperty('--open', `${LID_SHUT * (1 - o)}deg`);
-    laptop.style.setProperty('--zoom', (0.78 + 0.22 * o).toFixed(4));
-    laptop.style.setProperty('--shadow', (0.18 + 0.3 * o).toFixed(3));
-    laptop.style.setProperty('--glare', (1 - 0.7 * o).toFixed(3));
-    laptop.classList.toggle('is-lit', o > 0.45);
+    /* Akt 1 → 2: Teile fliegen stationsweise in ihre Stapel */
+    const done = steps.map((st, k) => {
+      const g = span(p, START + k * STAGGER, START + k * STAGGER + TRAVEL);
+      const s = outExp(span(g, .74, 1));
+      st.style.setProperty('--s', s.toFixed(4));
+      const end = START + k * STAGGER + TRAVEL;
+      st.style.setProperty('--bloom', (s * (1 - smooth(span(p, end, end + .16)))).toFixed(4));
+      return s;
+    });
 
-    /* Phase 2 — Produkte durchblättern */
-    if (p < OPEN_END * 0.92) {
-      setSlide(0);                       // Power BI liegt beim Aufklappen schon an
-      setCaption(IDLE);
-    } else {
-      const span = (1 - OPEN_END - TAIL) / N;
-      const i = clamp(Math.floor((p - OPEN_END) / span), 0, N - 1);
-      setSlide(i);
-      setCaption(CAPTIONS[i]);
-    }
+    cards.forEach(c => {
+      if (!c.on) return;
+      const t0 = START + c.to * STAGGER + c.order * .018;
+      const e  = smooth(span(p, t0, t0 + TRAVEL * .86));
+      const depth = c.far ? 1 : .45;
+      const arc = Math.sin(Math.PI * e);
+      const x = lerp(c.cx, c.tx + (c.order - 1) * 7, e) + c.nx * arc;
+      const y = lerp(c.cy, c.ty - (c.order - 1) * 6, e) + c.ny * arc
+              + (1 - q) * depth * 150                         // läuft beim Einscrollen ein
+              - p * depth * 26 * (1 - e);                     // treibt leicht, solange es Chaos ist
+      const rot   = lerp(c.r, (c.order - 1) * 2.5, e);
+      const scale = lerp(c.far ? .84 : 1, c.fit, e);
+      const fade  = 1 - span(e, .8, 1);
+      c.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      c.el.style.opacity = (fade * (c.far ? lerp(.72, 1, e) : 1)).toFixed(3);
+      c.el.style.filter = c.far && e < .98 ? `blur(${(1 * (1 - e)).toFixed(2)}px)` : '';
+      c.el.style.zIndex = c.far ? 1 : 2;
+    });
+
+    /* Die Linie wächst mit jeder weiteren Station */
+    const rail = (done[1] + done[2] + done[3]) / 3;
+    section.style.setProperty('--rail', rail.toFixed(4));
+
+    /* Akt 3: Übergabe */
+    const leave = smooth(span(p, HANDOVER, HANDOVER + .07));
+    const you   = smooth(span(p, HANDOVER + .03, HANDOVER + .12));
+    const next  = outExp(span(p, HANDOVER + .11, HANDOVER + .22));
+    section.style.setProperty('--shift', smooth(span(p, HANDOVER, HANDOVER + .13)).toFixed(4));
+    section.style.setProperty('--us', (smooth(span(done[0], .3, 1)) * (1 - leave)).toFixed(4));
+    section.style.setProperty('--leave', leave.toFixed(4));
+    section.style.setProperty('--you', you.toFixed(4));
+    section.style.setProperty('--next', next.toFixed(4));
+
+    /* Überschrift: eine Zeile je Akt, nie zwei gleichzeitig */
+    const cut1 = START + STAGGER * 1.2, cut2 = HANDOVER - .03;
+    const o = [
+      1 - smooth(span(p, cut1 - .06, cut1)),
+      smooth(span(p, cut1, cut1 + .07)) * (1 - smooth(span(p, cut2 - .06, cut2))),
+      smooth(span(p, cut2, cut2 + .07))
+    ];
+    const dir = [-1, p < .5 ? 1 : -1, 1];
+    titles.forEach((el, i) => {
+      el.style.setProperty('--o', o[i].toFixed(4));
+      el.style.setProperty('--dir', dir[i]);
+    });
   };
 
   const onScroll = () => {
@@ -252,19 +303,10 @@
     ticking = true;
     requestAnimationFrame(frame);
   };
+  const relayout = () => { layout(); onScroll(); };
 
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  onScroll();
-
-  /* Schalter springen an die passende Scrollposition */
-  ticks.forEach((btn, i) => {
-    btn.addEventListener('click', () => {
-      const range = section.offsetHeight - innerHeight;
-      if (range <= 0) return;
-      const span = (1 - OPEN_END - TAIL) / N;
-      const p = OPEN_END + span * (i + 0.45);
-      scrollTo({ top: section.offsetTop + range * p, behavior: 'smooth' });
-    });
-  });
+  addEventListener('resize', relayout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  relayout();
 })();

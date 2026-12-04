@@ -10,7 +10,6 @@ colors:
   ink-2: "#3D4147"
   muted: "#6B7076"
   muted-2: "#697079"
-  muted-3: "#9AA0A7"
   line: "rgba(16,18,21,.09)"
   line-2: "rgba(16,18,21,.17)"
   bi: "#8B6B03"
@@ -21,8 +20,6 @@ colors:
   apps-pure: "#B267E6"
   fabric: "#0B7E68"
   fabric-pure: "#2FD3AE"
-  pos: "#0D8F76"
-  neg: "#C2453A"
 typography:
   display:
     fontFamily: "Manrope, -apple-system, Segoe UI, sans-serif"
@@ -78,16 +75,6 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
     padding: "clamp(1.8rem, 3vw, 2.6rem)"
-  card-mock:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink}"
-    rounded: "8px"
-    padding: "0.8em 0.9em"
-  chip:
-    backgroundColor: "{colors.card}"
-    textColor: "{colors.ink-2}"
-    rounded: "7px"
-    padding: "0.6em 0.8em"
   eyebrow:
     textColor: "{colors.muted}"
     typography: "{typography.label}"
@@ -153,7 +140,7 @@ Zuordnungen — ihre Bedeutung ist die Zugehörigkeit zu einem Microsoft-Produkt
 - **Automate-Blau** (`{colors.flow}` / `{colors.flow-pure}`): Power Automate,
   Flow-Schritte, Prozessdarstellungen.
 - **Apps-Violett** (`{colors.apps}` / `{colors.apps-pure}`): Power Apps,
-  Formular- und App-Mockups.
+  Erfassung und Anwendungen.
 - **Fabric-Türkis** (`{colors.fabric}` / `{colors.fabric-pure}`): Microsoft
   Fabric, Datenfundament, Semantic Model.
 
@@ -163,19 +150,10 @@ Zuordnungen — ihre Bedeutung ist die Zugehörigkeit zu einem Microsoft-Produkt
   Überschrift steht, ohne Fließtext zu sein.
 - **Gedämpft** (`{colors.muted}`, `{colors.muted-2}`): Fließtext in
   Nebenrollen, Meta-Zeilen, Datumsangaben.
-- **Mockup-Grau** (`{colors.muted-3}`): **Ausschließlich** in den App-Mockups,
-  die eine verkleinerte Screenshot-Optik nachstellen. Erreicht nur 2,6:1 und ist
-  damit kein zulässiger Textwert auf der Seite selbst.
 - **Papiertöne** (`{colors.tint}`, `{colors.tint-2}`): Abgesetzte Flächen
   innerhalb heller Bereiche.
 - **Linien** (`{colors.line}`, `{colors.line-2}`): Trennung und Rahmen. Als
   Alpha-Werte auf Tinte definiert, damit sie sich dem Untergrund anpassen.
-
-### Tertiary
-
-- **Positiv** (`{colors.pos}`) und **Negativ** (`{colors.neg}`): Zahlenwerte in
-  Auf- und Abwärtsrichtung innerhalb der Mockups. Kein Einsatz in der
-  Seitennavigation oder in Meldungen.
 
 ### Named Rules
 
@@ -217,7 +195,7 @@ ist. Der Wechsel zur Mono signalisiert „Messwert", nicht „technisch".
 - **Body** (400, `clamp(15px, 1.02vw, 17px)`, 1.62): Fließtext. Maßhaltend
   begrenzt — Leadtexte auf 44ch, Hero-Lede auf 53ch, Schritttexte auf 62ch.
 - **Label** (400, 0.72rem, +0.14em, Versalien, Mono): Eyebrows, Kategorien,
-  Datumsangaben, Zahlen in Mockups.
+  Datumsangaben, Dateinamen und Produktnamen in der Scroll-Animation.
 
 ### Named Rules
 
@@ -248,9 +226,8 @@ in `ch` begrenzt statt in Pixeln, damit die Zeilenlänge unabhängig von der
 Schriftgröße stimmt.
 
 Zwei Umbruchpunkte: **1020px** (mehrspaltige Bereiche fallen zusammen) und
-**760px** (Navigation und Kartenraster gehen in die Einspaltigkeit). Die
-Mockup-Inhalte skalieren über Container-Query-Einheiten (`cqw`) mit Innenmaßen
-in `em`, wodurch ein Bildschirminhalt als Ganzes mitwächst statt umzubrechen.
+**760px** (Navigation und Kartenraster gehen in die Einspaltigkeit; die
+Scroll-Animation läuft ab hier von oben nach unten statt von links nach rechts).
 
 ## Elevation & Depth
 
@@ -262,7 +239,7 @@ die zweite Stufe.
 
 Getragen wird die Trennung im Ruhezustand nicht vom Schatten, sondern vom
 Zusammenspiel aus Reinweiß auf warmem Off-White und einer 1px-Linie in 9 %
-Tinte. Die dritte Schattenstufe ist für ein einziges Element reserviert.
+Tinte.
 
 ### Shadow Vocabulary
 
@@ -270,8 +247,6 @@ Tinte. Die dritte Schattenstufe ist für ein einziges Element reserviert.
   Der Grundzustand aller Karten und Buttons.
 - **Antwort** (`0 2px 6px rgba(16,18,21,.04), 0 14px 32px -14px rgba(16,18,21,.14)`):
   Hover und Fokus. Der weite, negativ gespreizte zweite Wert erzeugt den Anhub.
-- **Bühne** (`0 40px 80px -32px rgba(16,18,21,.32), 0 8px 20px -12px rgba(16,18,21,.12)`):
-  Nur für das 3D-Laptop-Modell im Showcase. Kein anderes Element trägt sie.
 
 ### Named Rules
 
@@ -286,9 +261,7 @@ vollrund, Flächiges ist gerundet-rechteckig.**
 
 Buttons laufen mit `999px` zu echten Pillen aus. Flächen benutzen eine
 dreistufige Radienskala — 10px für kleine Elemente, 16px für mittlere Container,
-26px für die großen Leistungskarten. Innerhalb der Mockups fällt die Skala auf
-`em`-basierte Werte (0.5em, 0.45em), damit die verkleinerte Screenshot-Optik
-proportional bleibt.
+26px für die großen Leistungskarten.
 
 Rahmen sind durchgehend 1px in Alpha-Tinte statt in einem festen Grau, damit sie
 sich dem Untergrund anpassen. Es gibt keine gestrichelten oder doppelten
@@ -333,14 +306,6 @@ springt.
 - **Isolation:** `isolation: isolate` plus `overflow: hidden`, damit farbige
   Schleier innerhalb der Karte bleiben.
 
-### Chips
-
-- **Style:** Reinweiß, 1px-Linie in 8 % Tinte, 0.45em Radius, Schrift 0.82em in
-  Gewicht 500, zweite Textstufe.
-- **State:** Erscheinen animiert (`chipIn`, 0.5s) mit Einflug von 8px aus der
-  Linken. Ein Chip ist hier Anzeige, kein Filter — es gibt keinen
-  Selected-Zustand.
-
 ### Navigation
 
 - **Style:** Fixiert am oberen Rand, im Ausgangszustand vollständig
@@ -352,19 +317,32 @@ springt.
   Breite 0 auf volle Breite — von links, nicht aus der Mitte.
 - **Mobile:** Unter 760px geht die Leiste in die Einspaltigkeit.
 
-### Signature Component: das CSS-3D-Laptop-Modell
+### Signature Component: die Scroll-Animation „Ablauf"
 
-Das prägendste Element der Seite und ihr einziger Träger der Bühnen-Schattenstufe.
-Echtes CSS-3D über `transform-style: preserve-3d` — keine Bilder, keine Videos,
-keine Bibliothek. Deckel und Basis sind getrennte Flächen mit
-`backface-visibility: hidden`; der geschlossene Zustand liegt bei −108°, weil der
-Deckel parallel zur liegenden Basis stehen muss und erst jenseits von 90° die
-Außenseite zum Betrachter zeigt.
+Das prägendste Element der Seite, direkt unter dem Hero. Drei Akte, an den
+Scrollfortschritt gekoppelt: verstreute Einzelteile eines manuellen Montags
+(Zettel, Excel-Versionen, Freigabe-Mails), dann vier Stationen eines Ablaufs,
+dann die Übergabe an das Team des Kunden. Keine Bilder, keine Bibliothek; die
+Einzelteile sind HTML-Elemente, die per `transform` bewegt werden.
 
-Der Aufklappwinkel ist an den Scrollfortschritt der Showcase-Sektion gekoppelt:
-0–24 % öffnet, 24–96 % wechselt die vier Produktbildschirme durch. Bei
-`prefers-reduced-motion` steht das Gerät offen, der Sticky-Effekt entfällt, und
-die Bildschirme wechseln nur noch über die Schalter.
+Die Animation macht die Farbregel zum Effekt. Der erste Akt ist vollständig
+neutral. Farbe erscheint erst in dem Moment, in dem ein Produkt die Arbeit
+übernimmt, als Punkt, Etikett und Farbschleier der jeweiligen Station. Die
+fünfte Station, die der Kunde selbst baut, bleibt farblos, weil sie kein
+Produkt meint.
+
+- **Einzelteile:** Reinweiß oder Papierton, 1px-Linie in 17 % Tinte, 10px
+  Radius (Zettel 3px). Sie tragen die Antwort-Schattenstufe, solange sie
+  unterwegs sind. Dateinamen stehen in der Mono, weil sie Etiketten sind.
+- **Stationen:** Reinweiß, 16px Radius, Ruhe-Schattenstufe. Oben das Ergebnis
+  in den Worten des Fachbereichs, unten in der Mono das Produkt. Das Ergebnis
+  steht vor dem Werkzeug.
+- **Namensschilder:** „resultech" in Druckfarbe, „Ihr Team" in Reinweiß mit
+  Linie. 6px Radius, keine Pille, weil sie nicht anklickbar sind.
+
+Der Grundzustand ist der fertige Ablauf. Ohne JavaScript und bei
+`prefers-reduced-motion` steht er statisch da, mit allen drei Überschriftzeilen
+untereinander.
 
 ## Do's and Don'ts
 
@@ -387,15 +365,13 @@ die Bildschirme wechseln nur noch über die Schalter.
 ### Don't:
 
 - **Don't** einen fünften Buntwert einführen. Vier Produkte, vier Farben.
-- **Don't** `--muted-3` (`#9AA0A7`) außerhalb der Mockups für Text verwenden —
-  es erreicht nur 2,6:1 und verfehlt WCAG AA.
 - **Don't** Karten in Karten schachteln, Icon-Kächelchen über Überschriften
   setzen oder lila-blaue Verläufe einsetzen. Die SaaS-Startup-Landingpage ist
   die bestätigte Anti-Referenz.
 - **Don't** Schatten benutzen, um Wichtigkeit zu behaupten. Tiefe ist eine
   Antwort auf Interaktion.
-- **Don't** die Bühnen-Schattenstufe (`--sh-3`) auf ein anderes Element als das
-  Laptop-Modell legen.
+- **Don't** den Einzelteilen oder Namensschildern der Scroll-Animation Farbe
+  geben. Farbe gehört dort nur den vier Stationen.
 - **Don't** Fließtext in IBM Plex Mono setzen.
 - **Don't** `margin` an `<p>` innerhalb von `.prose` setzen — die Absatzabstände
   regelt `.prose > * + *`, und ein eigenes Margin hebt die Regel auf.

@@ -5,7 +5,7 @@ Statische Website (HTML/CSS/JS, kein Build-Step, keine externen Abhängigkeiten)
 ```
 index.html                Startseite
 styles.css                komplettes Design (auch Blog)
-main.js                   Navigation, Reveals, Laptop-/Karussell, Lesefortschritt
+main.js                   Intro, Navigation, Reveals, Scroll-Animation, Lesefortschritt
 blog/index.html           Blog-Übersicht
 blog/<artikel>.html       je ein Artikel
 impressum.html            Anbieterkennzeichnung
@@ -113,33 +113,47 @@ also in allen sieben HTML-Dateien nachziehen. Ab etwa zwanzig Artikeln lohnt der
 auf einen Generator (Eleventy oder Astro); dann können Kopf und Fuß in ein Layout
 wandern.
 
-## Hero-Animation
+## Scroll-Animation „Ablauf"
 
-Der Ablauf ist an den Scrollfortschritt der Sektion `.showcase` gekoppelt:
+Direkt unter dem Hero steht die Sektion `.ablauf`. Sie erzählt in drei Akten,
+an den Scrollfortschritt gekoppelt:
 
-1. **5 – 26 %** des Scrollwegs: Der Deckel klappt von −108° auf 0° auf, das Gerät wächst
-   leicht, der Bildschirm leuchtet auf.
-2. **26 – 96 %**: Die vier Produkt-Screens wechseln durch. Die Schalter unter dem Gerät
-   springen bei Klick an die passende Scrollposition.
+1. **Chaos.** Zwölf Einzelteile eines manuellen Montags liegen verstreut auf der
+   Bühne (Handy: acht). Alles ist neutral.
+2. **Ordnung.** Die Teile fliegen stationsweise in vier Stapel und werden zu vier
+   Stationen eines Ablaufs. Eine Linie verbindet sie, das Namensschild
+   „resultech" fährt an ihrer Spitze mit. Farbe erscheint erst hier, je Station
+   in der Farbe des Produkts, das die Arbeit übernimmt.
+3. **Übergabe.** „resultech" verlässt die Bühne, „Ihr Team" setzt eine fünfte,
+   farblose Station.
+
+Der Grundzustand im CSS ist der fertige Ablauf: Ohne JavaScript und bei
+`prefers-reduced-motion` steht er statisch da. Erst die Klasse `.is-live`, die
+`main.js` setzt, schaltet die stehende Bühne und die Einzelteile frei.
 
 Justierschrauben:
 
 | Wo | Was |
 |----|-----|
-| `styles.css` → `.showcase { height: 460vh }` | Länge des Scrollwegs. Kleiner = schneller |
-| `styles.css` → `:root { --lw }` | Gerätebreite. Die `vh`-Grenze hält es im Bild |
-| `styles.css` → `:root { --open: -108deg }` | Winkel des geschlossenen Deckels |
-| `main.js` → `LID_SHUT` | muss zu `--open` passen |
-| `main.js` → `OPEN_END` | Anteil des Scrollwegs für das Aufklappen |
+| `styles.css` → `.ablauf.is-live { height: 270vh }` | Länge des Scrollwegs (Handy: `250svh`). Kleiner = schneller |
+| `main.js` → `START` | Anteil des Scrollwegs, in dem das Chaos stehen bleibt |
+| `main.js` → `STAGGER`, `TRAVEL` | Versatz zwischen den Stationen und Flugdauer der Teile |
+| `main.js` → `HANDOVER` | Beginn des dritten Akts |
+| `index.html` → `data-x`, `data-y`, `data-r` an `.mess` | Lage und Drehung eines Teils im Chaos, als Anteil der Bühne. `data-mx`/`data-my` gelten auf dem Handy, `data-m="0"` blendet das Teil dort aus |
+| `index.html` → `data-to` an `.mess` | Station (0–3), in die das Teil fällt |
 
-Bei `prefers-reduced-motion` steht das Gerät offen, der Sticky-Effekt entfällt und die
-Screens werden nur über die Schalter gewechselt.
+Ein neues Einzelteil ist ein weiteres `<div class="mess …">` mit diesen
+Attributen. Die Beschriftungen sind ausgedachte Alltagsbeispiele; Kennzahlen
+gehören dort nicht hinein.
 
 ## Technische Hinweise
 
-* Die Bildschirminhalte skalieren über Container-Query-Einheiten (`cqw`); alle Innenmaße
-  sind in `em` gesetzt. Ein Pixel-Fallback ist für ältere Browser hinterlegt.
-* Der Laptop ist echtes CSS-3D (`transform-style: preserve-3d`) — keine Bilder, keine
-  Videos, keine Bibliothek. Die Vorder- und Rückseite des Deckels sind getrennte Flächen
-  mit `backface-visibility: hidden`.
+* Das Ziel jedes Einzelteils misst `layout()` in `main.js` aus der Lage seiner
+  Station. Solange die fünfte Station fehlt, ist die Reihe per `transform` um
+  einen halben Platz versetzt; `layout()` rechnet diesen Versatz hinzu. Wer das
+  Raster der Stationen ändert, muss das mitziehen.
+* Die Maße der Einzelteile hängen von der geladenen Schrift ab, deshalb wird
+  nach `document.fonts.ready` neu gemessen.
+* Läuft `main.js` nicht, blendet sich alles, was sonst beim Scrollen erscheint,
+  nach zwei Sekunden per CSS von selbst ein (`reveal-safe` in `styles.css`).
 * Bilder gibt es keine: alle Grafiken sind Inline-SVG oder CSS.
