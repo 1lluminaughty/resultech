@@ -15,6 +15,18 @@
   const y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 
+  /* ── Telefonnummer ──────────────────────────────────────────
+     Steht rückwärts in data-tel, damit sie nicht als Klartext im
+     HTML liegt. Erst hier wird sie zusammengesetzt und sichtbar. */
+  document.querySelectorAll('[data-tel]').forEach(a => {
+    const n = a.dataset.tel.split('').reverse().join('');
+    a.href = 'tel:' + n;
+    if (a.dataset.telLabel !== 'keep') {
+      a.textContent = n.replace(/^\+49(\d{3})(\d+)$/, '+49 $1 $2');
+    }
+    a.hidden = false;
+  });
+
   /* ── 0 · Preloader ──────────────────────────────────────────
      Nur auf der Startseite vorhanden (kein Element auf den
      Blog-Seiten). Läuft einmal pro Tab-Sitzung: sessionStorage
