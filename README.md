@@ -35,6 +35,14 @@ GitHub Pages veröffentlicht den Hauptzweig (`main`) direkt unter resultech.de;
 die Domain steht in `CNAME`. Ein Push auf `main` ist damit die Veröffentlichung.
 Ein Build-Kommando gibt es nicht.
 
+**Nach jeder Änderung an `styles.css` oder `main.js`** die Versionsnummer in allen
+acht HTML-Dateien hochzählen: `styles.css?v=…` im `<head>` und `main.js?v=…` am
+Seitenende, üblich ist das Datum (`?v=20261204`, bei mehreren Ständen am Tag mit
+angehängtem Buchstaben). GitHub Pages lässt Browser jede Datei zehn Minuten
+zwischenspeichern. Ohne neue Nummer trifft bei wiederkehrenden Besuchern die neue
+Seite auf das alte Stylesheet, und die Scroll-Animation erscheint als Haufen
+ungestalteter Einzelteile.
+
 ## Designprinzip
 
 Helles Thema: warmes Off-White als Fläche (`--paper` #FBFBF9), Karten in Reinweiß mit
