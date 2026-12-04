@@ -111,6 +111,27 @@
   addEventListener('scroll', onNav, { passive: true });
   onNav();
 
+  /* Menü auf dem Handy. Der Schalter steht mit hidden im HTML und wird
+     erst hier eingeblendet: Ohne Skript gibt es keinen toten Knopf, die
+     Links stehen dann als zweite Zeile da (styles.css, RESPONSIVE). */
+  const toggle = nav.querySelector('.nav__toggle');
+  const menu   = document.getElementById('nav-links');
+  if (toggle && menu) {
+    toggle.hidden = false;
+    const isOpen  = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = open => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); }
+    });
+    addEventListener('click', e => { if (isOpen() && !nav.contains(e.target)) setOpen(false); });
+    matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  }
+
   /* ── 1b · Lesefortschritt (nur Artikelseiten) ───────────── */
   const bar = document.querySelector('[data-progress]');
   if (bar) {

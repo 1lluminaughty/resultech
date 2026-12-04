@@ -290,9 +290,9 @@ springt.
 - **Hover:** Anhub um 2px (`translateY(-2px)`), Schatten wächst auf die
   Antwort-Stufe. Ein enthaltener Pfeil (`.btn__arrow`) wandert dabei 4px nach
   rechts — die Bewegung geht in Leserichtung weiter, nicht zurück.
-- **Fokus:** **Nicht definiert.** Das System hat aktuell keine
-  `:focus-visible`-Behandlung; es gilt die Browser-Vorgabe. Das ist eine Lücke
-  im dokumentierten Stand, keine Designentscheidung.
+- **Fokus:** Für die Tastatur (`:focus-visible`) eine 2px-Linie in Druckfarbe
+  mit 3px Abstand, auf allen interaktiven Elementen gleich. Bei Pillen folgt
+  sie der Rundung.
 
 ### Cards / Containers
 
@@ -315,7 +315,12 @@ springt.
 - **Typography:** 0.92rem, Gewicht 500, zweite Textstufe.
 - **Hover:** Eine 1.5px-Unterstreichung in Druckfarbe wächst über 0.35s von
   Breite 0 auf volle Breite — von links, nicht aus der Mitte.
-- **Mobile:** Unter 760px geht die Leiste in die Einspaltigkeit.
+- **Mobile:** Unter 760px bleiben Logo, „Erstgespräch" und ein runder
+  Menüschalter in der Kopfzeile. Die Links klappen darunter auf, jede Zeile
+  mindestens 48px hoch. Läuft das Skript nicht, stehen sie als zweite Zeile
+  dauerhaft da.
+- **Sprunglink:** „Zum Inhalt springen" als erste Station der Tabulatortaste,
+  sichtbar nur mit Fokus.
 
 ### Signature Component: die Scroll-Animation „Ablauf"
 

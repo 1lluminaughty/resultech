@@ -109,7 +109,10 @@ Die Absatzabstände regelt `.prose > * + *`. Deshalb **kein** `margin` an `p` se
 das überschreibt die Regel und die Absätze kleben aneinander.
 
 Nav und Footer sind in jeder Datei dupliziert — bei einer Änderung an der Navigation
-also in allen sieben HTML-Dateien nachziehen. Ab etwa zwanzig Artikeln lohnt der Umstieg
+also in allen sieben HTML-Dateien nachziehen. Die Blöcke sind bis auf drei Dinge
+wortgleich: die relativen Pfade (`../` in `blog/`), `aria-current="page"` am
+Blog-Link der Blog-Übersicht und die Klasse `stuck`, die auf der Startseite fehlt,
+weil die Kopfzeile dort erst beim Scrollen ihren Hintergrund bekommt. Ab etwa zwanzig Artikeln lohnt der Umstieg
 auf einen Generator (Eleventy oder Astro); dann können Kopf und Fuß in ein Layout
 wandern.
 
