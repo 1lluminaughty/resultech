@@ -692,10 +692,20 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
 }
 .cta__lede{ margin:0 auto; max-width:52ch; color:var(--ink-2); font-size:1.06rem; }
 .cta__actions{ display:flex; flex-wrap:wrap; gap:.9rem; justify-content:center; margin-top:2.6rem; }
-.cta__fine{
-  margin:2.2rem 0 0;
-  font-family:var(--mono); font-size:.7rem; letter-spacing:.08em; color:var(--muted);
+/* Was nach dem Klick passiert, und die Adresse zum Abschreiben für alle,
+   bei denen der Mail-Link nichts öffnet */
+.cta__next{
+  margin:2.4rem auto 0; max-width:50ch;
+  color:var(--ink-2); font-size:.98rem; text-wrap:pretty;
 }
+.cta__mail{ margin:.9rem 0 0; color:var(--muted); font-size:.98rem; }
+.cta__mail a, .article__mail{
+  color:var(--ink); font-weight:600;
+  text-decoration:underline; text-decoration-thickness:1px;
+  text-underline-offset:.22em; text-decoration-color:var(--line-2);
+  transition:text-decoration-color .3s;
+}
+.cta__mail a:hover, .article__mail:hover{ text-decoration-color:var(--ink); }
 
 /* ══════════════════════ FOOTER ══════════════════════ */
 .foot{ border-top:1px solid var(--line); background:rgba(255,255,255,.55); }
@@ -944,7 +954,11 @@ html:not(.js-ready) .reveal{ animation:reveal-safe .4s 2s forwards; }
   display:flex; flex-wrap:wrap; align-items:center; gap:1.2rem;
 }
 .article__foot p{ margin:0; max-width:44ch; color:var(--muted); font-size:.95rem; }
-.article__foot .btn{ margin-left:auto; }
+.article__contact{
+  margin-left:auto;
+  display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.3rem;
+}
+.article__mail{ font-size:.92rem; }
 
 /* Weiterlesen */
 .more{ padding:clamp(3rem,7vh,5rem) 0; border-top:1px solid var(--line); background:rgba(255,255,255,.42); }
