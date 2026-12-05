@@ -1,0 +1,714 @@
+/* ============================================================
+   resultech — Szenen der Startseite
+   Drei Beispiele, je eines pro Produkt, an den Scrollweg gekoppelt:
+   Berichtswesen (Power BI) · Freigaben (Power Automate) ·
+   Erfassung (Power Apps).
+
+   Nur von index.html geladen, zusammen mit szenen.js. Tokens, Schriften,
+   .wrap und .h2 kommen aus styles.css.
+
+   Ohne JavaScript und bei prefers-reduced-motion gilt der Grundzustand
+   dieser Regeln: das fertige Bild jeder Szene, statisch, alles lesbar.
+   Erst .is-live (von szenen.js gesetzt) schaltet Sticky-Bühne und
+   Bewegung frei.
+   ============================================================ */
+
+/* Kopf über den drei Szenen */
+.beispiele__head{ padding:clamp(5rem,10vh,8rem) 0 clamp(2.6rem,6vh,4rem); border-top:1px solid var(--line); }
+.beispiele__head .sec__head{ margin-bottom:0; }
+
+/* ══════════════════════ BERICHT ══════════════════════
+   Drei Akte, an den Scrollfortschritt gekoppelt:
+   1 Quellen liegen verstreut · 2 ein Modell führt sie zusammen ·
+   3 der Bericht baut sich auf und aktualisiert sich zum Wochenwechsel.
+
+   Ohne JavaScript und bei prefers-reduced-motion gilt der Grundzustand
+   dieser Regeln: die fertige Strecke Quellen → Modell → Bericht, statisch,
+   alles lesbar. Erst .is-live schaltet Sticky-Bühne und Bewegung frei.
+
+   Farbe nach der Produktregel: Quellen neutral, Modell in Fabric-Türkis,
+   Bericht in Power-BI-Gold. */
+.szene{
+  --gap:clamp(2.6rem,5.4vw,4.8rem);
+  --m:1;      /* Modell erscheint, 0–1                       */
+  --ml:1;     /* Beziehungen im Modell gezeichnet, 0–1       */
+  --mb:0;     /* Farbschleier am Modell                      */
+  --r:1;      /* Bericht erscheint, 0–1                      */
+  --rb:0;     /* Farbschleier am Bericht                     */
+  --w:1;      /* Wochenwechsel KW 48 → KW 49, 0–1            */
+  --foot:1;   /* Schlusszeile                                */
+  position:relative;
+  padding:clamp(5rem,10vh,8rem) 0;
+  border-top:1px solid var(--line);
+  background:rgba(255,255,255,.42);
+}
+.szene__inner{ display:grid; gap:clamp(2.2rem,5vh,3.6rem); }
+
+.szene__title{ margin:0; text-align:center; }
+.szene__title span{ display:block; }
+.szene__title span:not(:last-child){ color:var(--muted); }
+
+.szene__stage{ position:relative; }
+.szene__body{ position:relative; display:grid; gap:clamp(1.4rem,3.4vh,2.2rem); }
+.szene__pipe{
+  position:relative; z-index:1;
+  display:grid; align-items:center; gap:var(--gap);
+  grid-template-columns:minmax(0,13rem) minmax(0,13.5rem) minmax(0,1fr);
+}
+
+/* Leitungen: von main.js aus den gemessenen Positionen gezeichnet */
+.szene__wires{
+  position:absolute; inset:0; z-index:0;
+  width:100%; height:100%; overflow:visible; pointer-events:none;
+}
+.wire{ fill:none; stroke:rgba(16,18,21,.26); stroke-width:1.5; stroke-dasharray:1; }
+.wire-dots{
+  fill:none; stroke:var(--fabric-pure); stroke-width:4.5;
+  stroke-linecap:round; stroke-dasharray:0 17;
+}
+.wire-dots--bi{ stroke:var(--bi-pure); stroke-width:5.5; }
+
+/* Produktschild, wie an den Stationen der Ablauf-Animation */
+.tool{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--c);
+}
+.tool::before{ content:''; width:6px; height:6px; border-radius:50%; background:var(--cp); }
+
+/* ── Quellen: neutral, kein Produkt, keine Farbe ──────────────────── */
+.sources{ display:grid; gap:.7rem; margin:0; padding:0; list-style:none; }
+.src{
+  position:relative;
+  display:grid; gap:.12rem;
+  padding:.72rem .9rem .78rem;
+  background:var(--card);
+  border:1px solid var(--line-2); border-radius:var(--r-1);
+  box-shadow:var(--sh-1);
+  transform-origin:50% 50%;
+}
+.src::after{
+  content:''; position:absolute; inset:0; border-radius:inherit;
+  pointer-events:none; box-shadow:var(--sh-2); opacity:var(--lift,0);
+}
+.src__type{
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted);
+}
+.src__name{ font-size:.98rem; font-weight:600; line-height:1.25; letter-spacing:-.01em; }
+.src__name--file{ font-family:var(--mono); font-size:.84rem; font-weight:500; letter-spacing:0; }
+
+/* ── Modell ───────────────────────────────────────────────────────── */
+.model{
+  position:relative;
+  display:grid; gap:.3rem;
+  padding:1.1rem 1.15rem 1.05rem;
+  background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r-2);
+  box-shadow:var(--sh-1);
+  opacity:var(--m);
+  transform:translateY(calc((1 - var(--m)) * 14px)) scale(calc(.94 + .06 * var(--m)));
+}
+.model::after, .report::after{
+  content:''; position:absolute; inset:0; border-radius:inherit;
+  pointer-events:none;
+  box-shadow:0 26px 48px -20px color-mix(in srgb,var(--cp) 78%,transparent);
+}
+.model::after{ opacity:calc(.28 + .72 * var(--mb)); }
+.report::after{ opacity:calc(.28 + .72 * var(--rb)); }
+.model__map{ width:100%; max-width:11rem; height:auto; margin:0 auto .5rem; overflow:visible; }
+.model__map .dim rect{ fill:var(--card); stroke:var(--ink-2); stroke-width:1.2; }
+.model__map .dim path{ fill:none; stroke:var(--line-2); stroke-width:1.2; stroke-linecap:round; }
+.model__map .fact rect{
+  fill:color-mix(in srgb,var(--cp) 24%,var(--card));
+  stroke:var(--c); stroke-width:1.3;
+}
+.model__map .fact path{ fill:none; stroke:var(--c); stroke-width:1.2; stroke-linecap:round; opacity:.7; }
+.model__map .link{
+  fill:none; stroke:var(--c); stroke-width:1.3; stroke-linecap:round;
+  stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--ml));
+}
+.model h4, .report h4{
+  margin:0; font-size:1.18rem; font-weight:700; line-height:1.2;
+  letter-spacing:-.02em; text-wrap:balance;
+}
+.model p{ margin:0; font-size:.92rem; line-height:1.4; color:var(--muted); }
+.model .tool{ margin-top:.7rem; }
+
+/* ── Bericht ──────────────────────────────────────────────────────── */
+.report{
+  position:relative;
+  display:grid; gap:1.15rem;
+  padding:1.3rem 1.4rem 1.35rem;
+  background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r-2);
+  box-shadow:var(--sh-2);
+  opacity:var(--r);
+  transform:translateY(calc((1 - var(--r)) * 18px)) scale(calc(.95 + .05 * var(--r)));
+}
+.report__head{
+  display:grid; grid-template-columns:1fr auto; align-items:center;
+  gap:.45rem 1rem;
+}
+.report__head h4, .report__meta{ grid-column:1 / -1; }
+.report__meta{
+  margin:0; font-family:var(--mono); font-size:.7rem; letter-spacing:.04em;
+  color:var(--muted);
+}
+.report__fresh{
+  display:inline-flex; align-items:center; gap:.5em;
+  padding:.32em .7em .32em .55em;
+  border:1px solid var(--line-2); border-radius:999px;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.02em;
+  color:var(--ink-2); white-space:nowrap;
+  background:color-mix(in srgb,var(--cp) calc(var(--pulse,0) * 34%),var(--card));
+}
+.report__fresh svg{ width:12px; height:12px; flex:0 0 auto; }
+.szene--bericht .report__fresh svg{ transform:rotate(calc(var(--w) * 360deg)); }
+
+/* Wechselnder Text: zwei Stände übereinander, --w blendet um */
+.flip{ display:inline-grid; vertical-align:bottom; }
+.flip > span{ grid-area:1/1; }
+.flip > span:first-child{
+  opacity:calc(1 - var(--w)); transform:translateY(calc(var(--w) * -.5em));
+}
+.flip > span:last-child{
+  opacity:var(--w); transform:translateY(calc((1 - var(--w)) * .5em));
+}
+
+.kpis{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0; padding:.85rem 0; border-block:1px solid var(--line);
+}
+.kpi{
+  --k:1;
+  padding-inline:1rem; opacity:var(--k);
+  transform:translateY(calc((1 - var(--k)) * 8px));
+}
+.kpi:first-child{ padding-left:0; }
+.kpi + .kpi{ border-left:1px solid var(--line); }
+.kpi dt{
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted);
+}
+.kpi dd{
+  margin:.1rem 0 0; font-size:1.5rem; font-weight:700; line-height:1.15;
+  letter-spacing:-.03em; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.kpi dd small{ font-size:.62em; font-weight:600; letter-spacing:0; color:var(--ink-2); }
+
+.report__body{ display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+.report figure{ margin:0; min-width:0; }
+.report figcaption{
+  margin-bottom:.6rem;
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted);
+}
+
+/* Balken je Kalenderwoche. Neun Balken in acht sichtbaren Plätzen:
+   Zum Wochenwechsel rückt die Reihe um einen Platz nach links. */
+.chart__plot{
+  --ph:clamp(5.4rem,15vh,8.6rem);   /* Höhe für den Wert 460 */
+  --lab:1.25rem;                    /* Zeile der Wochennummern */
+  position:relative; height:calc(var(--ph) + var(--lab) + 1.1rem);
+  padding-left:2rem;
+  font-family:var(--mono); font-size:.6rem; font-variant-numeric:tabular-nums;
+}
+.chart__grid span{
+  position:absolute; left:0; right:0;
+  bottom:calc(var(--lab) + var(--ph) * var(--y) / 460);
+  border-bottom:1px solid var(--line); color:var(--muted); line-height:1.5;
+}
+.chart__clip{ position:relative; height:100%; overflow:hidden; }
+.chart__track{
+  position:absolute; inset:0 auto 0 0; width:calc(100% * 9 / 8);
+  display:flex; margin:0; padding:0; list-style:none;
+  transform:translateX(calc(var(--w) * -100% / 9));
+}
+.bar{
+  --g:1; --hl:0;
+  flex:1 1 0; min-width:0; position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+}
+.bar i{
+  position:relative; display:block; width:58%; max-width:2rem;
+  height:calc(var(--ph) * var(--v) / 460 * var(--g));
+  border-radius:4px 4px 0 0;
+  background:color-mix(in srgb,var(--bi-pure) 40%,var(--card));
+}
+.bar i::after{
+  content:''; position:absolute; inset:0; border-radius:inherit;
+  background:var(--bi-pure); opacity:var(--hl);
+}
+.bar b{
+  margin-bottom:.2rem; font-weight:500; color:var(--ink);
+  opacity:calc(var(--hl) * var(--g));
+}
+.bar span{ height:var(--lab); line-height:var(--lab); color:var(--muted); }
+.bar:first-child{ opacity:calc(1 - var(--w)); }
+.bar:nth-child(8){ --hl:calc(1 - var(--w)); }
+.bar:nth-child(9){ --hl:var(--w); }
+
+.rank{ display:grid; gap:.7rem; margin:0; padding:.5rem 0 0; list-style:none; }
+.rank li{
+  --g:1;
+  display:grid; grid-template-columns:5.2rem minmax(0,1fr) 1.9rem; align-items:center; gap:.6rem;
+  font-size:.86rem; line-height:1.2;
+}
+.rank i{
+  display:block; height:.6rem; border-radius:0 3px 3px 0;
+  width:calc((var(--a) + (var(--b) - var(--a)) * var(--w)) / 160 * var(--g) * 100%);
+  background:color-mix(in srgb,var(--bi-pure) 62%,var(--card));
+}
+.rank b{
+  font-family:var(--mono); font-size:.72rem; font-weight:500; text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.szene__foot span{ display:inline-block; }
+.szene__foot{
+  position:relative; z-index:1;
+  margin:0 auto; max-width:36ch; text-align:center; text-wrap:balance;
+  color:var(--ink-2); font-size:1.06rem;
+}
+
+/* ══════════════════════ APP-KOPF ══════════════════════
+   Jede Karte, die eine App zeigt, trägt ein Symbol und den Namen der App:
+   Man sieht sofort, wo man gerade ist. Die Symbole sind eigene Zeichnungen
+   (Sprite am Anfang von .beispiele in index.html), keine Hersteller-Logos.
+   Neutral für alles außerhalb der vier Produkte, farbig nur für Power
+   Automate und Power Apps. */
+.appi{
+  flex:0 0 auto; box-sizing:border-box; width:22px; height:22px; padding:4px;
+  border-radius:6px; background:var(--tint-2); color:var(--ink);
+  fill:none; stroke:currentColor; stroke-width:1.35;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.appi--flow{ background:color-mix(in srgb,var(--flow-pure) 20%,var(--card)); color:var(--flow); }
+.appi--apps{ background:color-mix(in srgb,var(--apps-pure) 22%,var(--card)); color:var(--apps); }
+.app{
+  --a:1; --done:1;
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line); border-radius:var(--r-2);
+  box-shadow:var(--sh-1);
+  opacity:var(--a);
+  transform:translateY(calc((1 - var(--a)) * 14px));
+}
+.app__head{
+  display:flex; align-items:center; gap:.55rem;
+  padding:.7rem .95rem; border-bottom:1px solid var(--line);
+}
+.app__name{ font-size:.94rem; font-weight:700; letter-spacing:-.01em; white-space:nowrap; }
+.app__where{
+  min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.03em; color:var(--muted);
+}
+.app__state{
+  margin-left:auto; display:inline-flex; align-items:center; gap:.45em;
+  font-family:var(--mono); font-size:.64rem; color:var(--ink-2); white-space:nowrap;
+}
+.app__body{ padding:.85rem .95rem .95rem; }
+
+/* Haken: Ring im Ruhezustand, gefüllt und abgehakt bei --t = 1 */
+.okm{ width:14px; height:14px; flex:0 0 auto; overflow:visible; }
+.okm .ring{ fill:none; stroke:var(--line-2); stroke-width:1.3; }
+.okm .dot{ fill:var(--cp); opacity:var(--t); }
+.okm path{
+  fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+  stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--t));
+}
+
+/* Wechselnder Text mit eigener Steuergröße --f */
+.tick{ display:inline-grid; }
+.tick > span{ grid-area:1/1; }
+.tick > span:first-child{ opacity:calc(1 - var(--f,1)); transform:translateY(calc(var(--f,1) * -.5em)); }
+.tick > span:last-child{ opacity:var(--f,1); transform:translateY(calc((1 - var(--f,1)) * .5em)); }
+
+/* Knöpfe in den Abbildungen: zeigen eine Bedienung, sind selbst keine */
+.approve__actions{ position:relative; display:flex; gap:.5rem; }
+.fakebtn{
+  display:inline-flex; align-items:center;
+  padding:.55em 1.15em; border-radius:999px;
+  font-size:.86rem; font-weight:600; line-height:1.25;
+}
+.fakebtn--go{
+  --f:var(--ok);
+  background:var(--ink); color:#fff;
+  transform:scale(calc(1 - .07 * var(--press)));
+}
+.fakebtn--go svg{
+  width:calc(var(--ok) * 13px); height:13px; margin-left:calc(var(--ok) * .45em);
+  opacity:var(--ok);
+}
+.fakebtn--no{ background:var(--card); border:1px solid var(--line-2); opacity:calc(1 - var(--ok)); }
+
+/* Wer freigibt. Im Grundzustand nicht vorhanden. */
+.cursor{ display:none; }
+.is-live .cursor{
+  display:flex; align-items:flex-start; gap:.15rem;
+  position:absolute; left:6.2rem; top:58%; z-index:3; pointer-events:none;
+  opacity:var(--cur,0); transform-origin:0 0;
+  transform:translate(calc((1 - var(--cin,0)) * 130px), calc((1 - var(--cin,0)) * 64px))
+            scale(calc(1 - .12 * var(--press)));
+}
+.cursor svg{ flex:0 0 auto; width:22px; height:22px; margin:-3px 0 0 -2px; }
+.cursor__tag{
+  margin-top:.95rem; padding:.3em .68em; border-radius:6px;
+  background:var(--ink); color:#fff;
+  font-size:.74rem; font-weight:600; line-height:1.3; white-space:nowrap;
+}
+
+/* ══════════════════════ SZENE FREIGABE ══════════════════════
+   Eine Rechnung auf ihrem echten Weg durch vier Apps:
+   Outlook (Mail trifft ein) · Power Automate (Flow holt Mail und Anhänge) ·
+   Teams (Genehmigung) · SharePoint (Ablage im Ordner „Freigegeben").
+   Farbe: Automate-Blau für alles, was der Flow tut. */
+.szene--kette{
+  --gap:clamp(2rem,4vw,3.4rem);
+  --c:var(--flow); --cp:var(--flow-pure);
+  --pick:1;       /* der Flow hat die Rechnungs-Mail aufgenommen   */
+  --got:1;        /* Anhänge sind abgeholt                         */
+  --press:0;      /* Druck auf „Genehmigen"                        */
+  --ok:1;         /* genehmigt                                     */
+  --fin:1;        /* Dateien liegen in SharePoint                  */
+  --mv:1;         /* Dateien von „Eingang" nach „Freigegeben"      */
+}
+.szene--kette .wire-dots{ stroke:var(--flow-pure); }
+.kette__pipe{
+  position:relative; z-index:1;
+  display:grid; align-items:center; gap:var(--gap);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);
+}
+.kette__col{ display:grid; gap:1.1rem; }
+.kette__col .app--sp{ order:-1; }     /* Desktop: SharePoint oben, damit sich die Leitungen nicht kreuzen */
+
+/* Outlook: Posteingang */
+.mails{ margin:0 -.45rem; padding:0; list-style:none; }
+.mail{ --in:1; max-height:calc(var(--in) * 7.5rem); opacity:var(--in); overflow:hidden; }
+.mail__in{
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 .55rem;
+  padding:.5rem .45rem; border-radius:8px;
+}
+.mail + .mail .mail__in{ box-shadow:0 -1px 0 var(--line); }
+.mail--pick .mail__in{
+  background:color-mix(in srgb,var(--flow-pure) calc(var(--pick) * 12%),transparent);
+}
+.mail__dot{ width:7px; height:7px; margin-top:.42rem; border-radius:50%; background:var(--ink); }
+.mail__dot--read{ background:none; }
+.mail b{ display:block; font-size:.86rem; font-weight:700; line-height:1.3; }
+.mail__subj{ display:block; font-size:.86rem; line-height:1.3; color:var(--ink-2); }
+.mail time{ font-family:var(--mono); font-size:.62rem; color:var(--muted); line-height:1.8; }
+.mail__att{ display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.4rem; }
+.pill, .chip{
+  display:inline-flex; align-items:center; gap:.38em;
+  padding:.18em .55em; border:1px solid var(--line-2); border-radius:6px;
+  background:var(--card);
+  font-family:var(--mono); font-size:.62rem; line-height:1.5; white-space:nowrap;
+}
+.pill svg, .chip svg{ width:9px; height:11px; flex:0 0 auto; color:var(--muted); }
+.pill{ opacity:calc(1 - .55 * var(--got)); }
+
+/* Power Automate: die Schritte des Flows, wie im Designer untereinander */
+.fsteps{ display:grid; gap:.5rem; margin:0; padding:0; list-style:none; }
+.fstep{
+  --s:1; --run:0;
+  position:relative;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.6rem;
+  padding:.55rem .65rem;
+  border:1px solid color-mix(in srgb,var(--flow) calc(var(--run) * 100%),var(--line-2));
+  border-radius:8px;
+  background:color-mix(in srgb,var(--flow-pure) calc(var(--run) * 12%),var(--card));
+  font-size:.84rem; font-weight:600; line-height:1.25;
+  opacity:calc(.45 + .55 * max(var(--s),var(--run)));
+}
+.fstep + .fstep::before{
+  content:''; position:absolute; left:1.15rem; top:calc(-.5rem - 1px);
+  width:1.5px; height:.5rem; background:var(--line-2);
+}
+.fstep .appi{ width:20px; height:20px; border-radius:5px; }
+.fstep .okm{ --t:var(--s); }
+
+/* Teams: Genehmigung */
+.approve__doc{ display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start; gap:.7rem; margin-bottom:.85rem; }
+.approve__doc > svg{ width:18px; height:22px; margin-top:.1rem; color:var(--ink-2); }
+.approve__doc b{ display:block; font-size:.98rem; font-weight:700; line-height:1.25; letter-spacing:-.01em; }
+.approve__doc span{ font-family:var(--mono); font-size:.66rem; letter-spacing:.03em; color:var(--muted); }
+
+/* SharePoint: zwei Ordner, die Dateien wandern von einem in den anderen */
+.sp{ --row:2rem; --slot:3.5rem; position:relative; }
+.sp__folder{
+  display:flex; align-items:center; gap:.5rem; height:var(--row);
+  font-size:.88rem; font-weight:600;
+}
+.sp__folder svg{ width:16px; height:14px; flex:0 0 auto; color:var(--ink-2); }
+.sp__folder b{
+  margin-left:auto; font-family:var(--mono); font-size:.7rem; font-weight:500;
+  font-variant-numeric:tabular-nums;
+}
+.sp__slot{
+  display:flex; align-items:center; height:var(--slot);
+  margin-left:.45rem; padding-left:1.1rem; border-left:1px solid var(--line-2);
+  font-family:var(--mono); font-size:.64rem; color:var(--muted);
+}
+.sp__files{
+  position:absolute; left:.45rem; right:0; top:var(--row); height:var(--slot);
+  display:grid; align-content:center; gap:.25rem;
+  margin:0; padding:0 0 0 1.1rem; list-style:none;
+  opacity:var(--fin);
+  transform:translateY(calc(var(--mv) * (var(--row) + var(--slot))));
+}
+.sp__files li{
+  display:flex; align-items:center; gap:.45em;
+  font-family:var(--mono); font-size:.7rem; line-height:1.4; white-space:nowrap;
+}
+.sp__files svg{ width:10px; height:12px; flex:0 0 auto; color:var(--muted); }
+.sp__files span{
+  margin-left:auto; padding:.05em .5em; border-radius:999px;
+  border:1px solid var(--line-2); font-size:.58rem; color:var(--ink-2);
+  opacity:var(--mv);
+}
+
+/* Die Anhänge auf dem Weg aus der Mail in den Flow. Nur in Bewegung da. */
+.kette__fly{ display:none; }
+.is-live .kette__fly{ display:block; position:absolute; inset:0; z-index:4; pointer-events:none; }
+.chip{ position:absolute; left:0; top:0; box-shadow:var(--sh-2); opacity:0; }
+
+/* ══════════════════════ SZENE ERFASSUNG ══════════════════════
+   Papier und Zettel · eine App auf dem Handy · der Eintrag steht sofort
+   in der Tabelle. Farbe: Apps-Violett. */
+.szene--erfassung{
+  --a1:1; --a2:1; --a3:1;   /* Felder der App füllen sich */
+  --press:0; --ok:1;        /* „Speichern"                */
+  --n:1; --settle:1;        /* neuer Eintrag in der Liste */
+}
+.szene--erfassung .wire-dots{ stroke:var(--apps-pure); }
+.szene--erfassung .szene__pipe{
+  grid-template-columns:minmax(0,12.5rem) minmax(0,15rem) minmax(0,1fr);
+}
+.model.model--phone{
+  display:block; padding:.42rem; border-radius:30px;
+  background:var(--tint-2); border-color:var(--line-2);
+}
+.phone{ border-radius:23px; background:var(--card); border:1px solid var(--line); }
+.phone__form{ display:grid; gap:.6rem; padding:.85rem .9rem 1rem; }
+.field{ display:grid; gap:.2rem; min-width:0; }
+.field > span{
+  font-family:var(--mono); font-size:.6rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.field > b{
+  display:flex; align-items:center; gap:.45em; min-height:2.2rem;
+  padding:.35rem .6rem; border:1px solid var(--line-2); border-radius:8px;
+  font-size:.86rem; font-weight:600; line-height:1.25; overflow:hidden;
+}
+.type{ display:inline-block; max-width:calc(var(--a) * 100%); overflow:hidden; white-space:nowrap; }
+.thumb{
+  flex:0 0 auto; display:grid; place-items:center; width:1.5rem; height:1.5rem;
+  border-radius:5px; background:var(--tint-2); color:var(--ink-2);
+}
+.thumb svg{ width:13px; height:11px; }
+.field--photo b > *{ opacity:var(--a); transform:scale(calc(.8 + .2 * var(--a))); transform-origin:0 50%; }
+.phone .fakebtn--go{ flex:1 1 auto; justify-content:center; }
+.tap{
+  position:absolute; left:50%; top:50%; width:2.4rem; height:2.4rem;
+  border:2px solid var(--apps); border-radius:50%; pointer-events:none;
+  opacity:var(--press);
+  transform:translate(-50%,-50%) scale(calc(.55 + .7 * var(--press)));
+}
+
+.report.report--list{ display:block; padding:0; }
+.list{ margin:0; padding:.35rem .95rem .8rem; list-style:none; }
+.lrow{ --n:1; max-height:calc(var(--n) * 4rem); opacity:var(--n); overflow:hidden; }
+.lrow__in{
+  display:grid; grid-template-columns:4.2rem minmax(0,1fr) auto; align-items:baseline; gap:.8rem;
+  margin:0 -.5rem; padding:.55rem .5rem; border-radius:7px;
+  font-size:.86rem; line-height:1.3;
+}
+.lrow + .lrow .lrow__in{ box-shadow:0 -1px 0 var(--line); }
+.lrow__in > :first-child{ font-family:var(--mono); font-size:.78rem; font-weight:500; }
+.lrow__in > :last-child{ font-family:var(--mono); font-size:.64rem; color:var(--muted); white-space:nowrap; }
+.lrow--head .lrow__in{
+  padding-block:.4rem; font-family:var(--mono); font-size:.6rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.lrow--head .lrow__in > *{ font:inherit; color:inherit; }
+.lrow--new{ --n:var(--nrow,1); }
+.lrow--new .lrow__in{
+  background:color-mix(in srgb,var(--apps-pure) calc((1 - var(--settle)) * 20%),transparent);
+}
+.lrow--new + .lrow .lrow__in{ box-shadow:0 -1px 0 var(--line); }
+
+/* ── Wechsel zwischen den Beispielen ──────────────────────────────── */
+.cluster{
+  position:fixed; left:50%; bottom:1.1rem; z-index:50;
+  display:flex; gap:.2rem; padding:.25rem;
+  background:var(--card); border:1px solid var(--line-2); border-radius:999px;
+  box-shadow:var(--sh-2);
+  transform:translate(-50%,0);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+}
+.cluster:not(.is-on){ opacity:0; visibility:hidden; transform:translate(-50%,10px); }
+.cluster a{
+  display:inline-flex; align-items:center; gap:.5em;
+  padding:.5em 1em; border-radius:999px;
+  font-size:.82rem; font-weight:600; line-height:1.2; color:var(--ink-2);
+  transition:background-color .2s var(--ease), color .2s var(--ease);
+}
+.cluster a::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--cp); }
+.cluster a:hover{ background:var(--tint); color:var(--ink); }
+.cluster a[aria-current="true"]{ background:var(--ink); color:#fff; }
+@media (prefers-reduced-motion:reduce){ .cluster, .cluster a{ transition:none; } }
+
+/* Lose Kopien und Nachfragen. Im Grundzustand nicht vorhanden. */
+.szene__loose{ display:none; }
+.loose{
+  position:absolute; left:0; top:0;
+  font-size:1rem; line-height:1.35; color:var(--ink);
+  background:var(--card);
+  border:1px solid var(--line-2); border-radius:var(--r-1);
+  box-shadow:var(--sh-2);
+  transform-origin:50% 50%;
+}
+.loose--file{
+  display:flex; align-items:center; gap:.6em;
+  padding:.6em .85em .6em .7em;
+  font-family:var(--mono); font-size:.88rem; white-space:nowrap;
+}
+.loose--file svg{ flex:0 0 auto; width:15px; height:18px; color:var(--muted); }
+.loose--mail{ width:17.5rem; padding:.7em .9em .75em; }
+.loose--mail small{ display:flex; align-items:center; gap:.5em; font-size:.74rem; color:var(--muted); }
+.loose--mail small svg{ width:14px; height:11px; }
+.loose--mail b{ display:block; margin-top:.15em; font-weight:600; }
+
+/* ── Live: Bühne bleibt stehen, der Scrollweg steuert alles ───────── */
+.szene.is-live{ height:280vh; padding:0; }
+.szene--kette.is-live{ height:360vh; }
+.is-live .szene__sticky{ position:sticky; top:0; height:100svh; overflow:hidden; }
+.is-live .szene__inner{
+  height:100%; grid-template-rows:auto minmax(0,1fr);
+  gap:2.5vh; padding:calc(76px + 3.5vh) 0 calc(4vh + 2.6rem);
+}
+.is-live .szene__title{ display:grid; }
+.is-live .szene__title span{
+  grid-area:1/1; color:var(--ink);
+  opacity:var(--o,0);
+  transform:translateY(calc((1 - var(--o,0)) * var(--dir,1) * 12px));
+  filter:blur(calc((1 - var(--o,0)) * 5px));
+}
+.is-live .szene__stage{ display:grid; grid-template-rows:minmax(0,1fr); align-items:center; min-height:0; }
+/* Passt die Strecke nicht in die Bühne (niedrige Fenster), wird sie als
+   Ganzes verkleinert, statt abgeschnitten zu werden. */
+.is-live .szene__body{ transform:scale(var(--fit,1)); transform-origin:50% 50%; }
+.is-live .szene__loose{ display:block; position:absolute; inset:0; z-index:2; }
+.is-live .szene__foot{
+  opacity:var(--foot);
+  transform:translateY(calc((1 - var(--foot)) * 10px));
+}
+
+/* ── Handy: die Strecke läuft von oben nach unten ─────────────────── */
+@media (max-width:760px){
+  .szene{ --gap:1.9rem; }
+  .szene__pipe{ grid-template-columns:minmax(0,1fr); }
+  .szene__body{ gap:1rem; }
+  .sources{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .src{ padding:.5rem .7rem .55rem; gap:.05rem; }
+  .src__type{ font-size:.58rem; }
+  .src__name{ font-size:.88rem; }
+  .src__name--file{ font-size:.72rem; }
+
+  .model{
+    grid-template-columns:5.4rem minmax(0,1fr); align-items:center;
+    gap:.1rem .9rem; padding:.7rem .9rem; border-radius:var(--r-1);
+  }
+  .model__map{ grid-row:1 / span 2; margin:0; }
+  .model h4{ font-size:1rem; align-self:end; }
+  .model p{ display:none; }
+  .model .tool{ margin-top:0; align-self:start; font-size:.64rem; }
+
+  .report{ gap:.8rem; padding:.9rem .95rem 1rem; border-radius:var(--r-1); }
+  .report h4{ font-size:1.05rem; }
+  .report__head{ gap:.3rem .6rem; }
+  .report__meta{ font-size:.64rem; }
+  .report .tool{ font-size:.64rem; }
+  .report__fresh{ font-size:.62rem; }
+  .kpis{ padding:.6rem 0; }
+  .kpi{ padding-inline:.6rem; }
+  .kpi dt{ font-size:.56rem; letter-spacing:.08em; }
+  .kpi dd{ font-size:1.18rem; }
+  .report__body{ grid-template-columns:minmax(0,1fr); }
+  .report figcaption{ margin-bottom:.4rem; font-size:.58rem; }
+  .chart__plot{ --ph:clamp(3.6rem,11vh,5.6rem); }
+  .rank{ display:none; }
+  .report__body > figure:last-child{ display:none; }
+  .szene__foot{ font-size:.98rem; }
+
+  .app__head{ padding:.55rem .75rem; gap:.5rem; }
+  .app__name{ font-size:.88rem; }
+  .app__where{ font-size:.6rem; }
+  .app__state{ font-size:.58rem; }
+  .app__body{ padding:.65rem .75rem .75rem; }
+  .fakebtn{ font-size:.8rem; }
+  .cursor__tag{ font-size:.68rem; }
+  .is-live .cursor{ left:4.7rem; }
+  .app--teams .approve__actions{ padding-bottom:1.1rem; }
+
+  /* Kette: vier Karten untereinander, offen ist nur die, um die es gerade geht */
+  .kette__pipe{ grid-template-columns:minmax(0,1fr); gap:.55rem; align-content:start; }
+  .szene--kette.is-live .szene__body{ align-content:start; }
+  .mail:nth-child(3){ display:none; }
+  .kette__col{ gap:.55rem; }
+  .kette__col .app--sp{ order:0; }
+  .szene--kette .szene__wires{ display:none; }
+  .szene--kette .app{ border-radius:var(--r-1); }
+  .szene--kette.is-live .app{ opacity:calc(.5 + .5 * var(--a)); transform:none; }
+  .szene--kette.is-live .app__body{
+    max-height:calc(var(--open,1) * var(--h,30rem)); opacity:var(--open,1);
+    padding-block:calc(var(--open,1) * .65rem) calc(var(--open,1) * .75rem);
+    overflow:hidden;
+  }
+  .szene--kette.is-live .app__head{ border-bottom-color:color-mix(in srgb,var(--ink) calc(var(--open,1) * 9%),transparent); }
+  .mail b, .mail__subj{ font-size:.8rem; }
+  .mail__in{ padding-block:.38rem; }
+  .fsteps{ gap:.4rem; }
+  .fstep{ padding:.42rem .55rem; font-size:.78rem; }
+  .fstep + .fstep::before{ top:calc(-.4rem - 1px); height:.4rem; }
+  .approve__doc{ margin-bottom:.65rem; }
+  .approve__doc b{ font-size:.92rem; }
+  .sp{ --row:1.8rem; --slot:3.1rem; }
+
+  /* Erfassung */
+  .szene--erfassung .szene__pipe{ grid-template-columns:minmax(0,1fr); }
+  .model.model--phone{ display:block; padding:.3rem; border-radius:22px; }
+  .phone{ border-radius:17px; }
+  .phone__form{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem .5rem; padding:.6rem .7rem .7rem; }
+  .field--wide, .phone .approve__actions{ grid-column:1 / -1; }
+  .field > b{ min-height:2rem; font-size:.8rem; }
+  .list{ padding:.2rem .75rem .6rem; }
+  .lrow__in{ padding-block:.42rem; font-size:.8rem; gap:.6rem; grid-template-columns:3.4rem minmax(0,1fr) auto; }
+  .lrow--more{ display:none; }
+  .cluster{ display:none; }
+
+
+  .loose{ font-size:.8rem; }
+  .loose--file{ font-size:.72rem; }
+  .loose--mail{ width:13.4rem; }
+  .loose[data-m="0"]{ display:none; }
+
+  .szene.is-live{ height:270svh; }
+  .szene--kette.is-live{ height:340svh; }
+  .is-live .szene__inner{ gap:1.6vh; padding:calc(76px + 2.2vh) 0 3vh; }
+}
+/* Niedrige Handys: erst enger setzen, dann greift die Verkleinerung */
+@media (max-width:760px) and (max-height:740px){
+  .szene{ --gap:1.45rem; }
+  .szene__body{ gap:.7rem; }
+  .src{ padding:.38rem .65rem .42rem; }
+  .model{ padding:.5rem .8rem; }
+  .model__map{ width:4.6rem; }
+  .report{ gap:.55rem; padding:.75rem .9rem .8rem; }
+  .kpis{ padding:.42rem 0; }
+  .chart__plot{ --ph:3.3rem; }
+  .szene__foot{ font-size:.9rem; }
+  .phone__form{ gap:.35rem .5rem; padding:.5rem .7rem .6rem; }
+}

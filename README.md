@@ -6,6 +6,7 @@ Statische Website (HTML/CSS/JS, kein Build-Step, keine externen Abhängigkeiten)
 index.html                Startseite
 styles.css                komplettes Design (auch Blog)
 main.js                   Intro, Navigation, Reveals, Scroll-Animation, Lesefortschritt
+szenen.css, szenen.js     die drei Beispiel-Szenen der Startseite (nur dort geladen)
 blog/index.html           Blog-Übersicht
 blog/<artikel>.html       je ein Artikel
 impressum.html            Anbieterkennzeichnung
@@ -37,7 +38,8 @@ Ein Build-Kommando gibt es nicht.
 
 **Nach jeder Änderung an `styles.css` oder `main.js`** die Versionsnummer in allen
 acht HTML-Dateien hochzählen: `styles.css?v=…` im `<head>` und `main.js?v=…` am
-Seitenende, üblich ist das Datum (`?v=20261204`, bei mehreren Ständen am Tag mit
+Seitenende. Für `szenen.css` und `szenen.js` gilt dasselbe, sie stehen nur in
+`index.html`. Üblich ist das Datum (`?v=20261204`, bei mehreren Ständen am Tag mit
 angehängtem Buchstaben). GitHub Pages lässt Browser jede Datei zehn Minuten
 zwischenspeichern. Ohne neue Nummer trifft bei wiederkehrenden Besuchern die neue
 Seite auf das alte Stylesheet, und die Scroll-Animation erscheint als Haufen
@@ -164,6 +166,32 @@ Justierschrauben:
 Ein neues Einzelteil ist ein weiteres `<div class="mess …">` mit diesen
 Attributen. Die Beschriftungen sind ausgedachte Alltagsbeispiele; Kennzahlen
 gehören dort nicht hinein.
+
+## Beispiel-Szenen
+
+Nach den Leistungen stehen drei Szenen, je eine pro Produkt: Berichtswesen
+(Power BI), Freigaben (Power Automate), Erfassung (Power Apps). Gestaltung in
+`szenen.css`, Bewegung in `szenen.js`. Der Grundzustand im CSS ist das fertige
+Bild jeder Szene; ohne JavaScript und bei reduzierter Bewegung steht es statisch
+da.
+
+* **Zwei Bauarten.** `szene()` in `szenen.js` baut Quellen links, einen Kern in
+  der Mitte, ein Ergebnis rechts (Berichtswesen, Erfassung). Was nur ein Fall
+  braucht, steht in `EIGEN` unter dem Namen aus `data-szene`. `kette()` führt
+  einen Vorgang durch mehrere Apps (Freigaben); auf dem Handy ist dort immer nur
+  die Karte offen, um die es gerade geht.
+* **Zeitplan.** Die Konstanten `TIDY`, `WIRE`, `MODEL`, `TRUNK`, `REPORT`,
+  `BUILD` gelten für beide `szene()`-Fälle, das Objekt `T` in `kette()` für die
+  Freigabe. Die Länge des Scrollwegs steht in `szenen.css` (`.szene.is-live`,
+  `.szene--kette.is-live`).
+* **Niedrige Fenster.** Passt eine Szene nicht in die Bühne, verkleinert
+  `layout()` sie als Ganzes (`--fit`), statt sie abzuschneiden.
+* **Beispieldaten.** Alle Zahlen, Namen und Belege in den Szenen sind erfunden
+  und in der Szene als Beispiel beschriftet. Das muss so bleiben.
+* **Symbole.** Die App-Symbole sind eigene Zeichnungen, als Sprite am Anfang
+  des Blocks `.beispiele` in `index.html`. Bewusst keine Logos von Microsoft:
+  Deren Icon-Pakete sind nur für Architekturdiagramme, Schulungsunterlagen und
+  Dokumentation freigegeben. Der App-Name steht immer als Text daneben.
 
 ## Technische Hinweise
 

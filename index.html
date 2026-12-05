@@ -58,7 +58,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261204b">
+<link rel="stylesheet" href="styles.css?v=20261205">
+<link rel="stylesheet" href="szenen.css?v=20261205">
 </head>
 <body id="top">
 
@@ -292,6 +293,7 @@
           <li>Row-Level-Security &amp; Governance</li>
           <li>Ablösung gewachsener Excel-Berichte</li>
         </ul>
+        <a class="link-arrow" href="#bericht">Beispiel Berichtswesen ansehen<span aria-hidden="true">↓</span></a>
       </article>
 
       <article class="svc reveal" id="power-automate" style="--d:.07s" data-accent="flow">
@@ -309,6 +311,7 @@
           <li>RPA für Altsysteme ohne API</li>
           <li>Monitoring &amp; Fehlerkonzept</li>
         </ul>
+        <a class="link-arrow" href="#freigabe">Beispiel Freigabe ansehen<span aria-hidden="true">↓</span></a>
       </article>
 
       <article class="svc reveal" id="power-apps" style="--d:.14s" data-accent="apps">
@@ -326,6 +329,7 @@
           <li>Offline-Szenarien &amp; Mobilgeräte</li>
           <li>Schulung und Übergabe ans Team</li>
         </ul>
+        <a class="link-arrow" href="#erfassung">Beispiel Erfassung ansehen<span aria-hidden="true">↓</span></a>
       </article>
 
       <article class="svc reveal" id="fabric" style="--d:.21s" data-accent="fabric">
@@ -352,6 +356,408 @@
     </p>
   </div>
 </section>
+
+<!-- ══════════ BEISPIELE — drei Szenen, je eine pro Produkt ══════════
+     Gestaltung in szenen.css, Bewegung in szenen.js. Alle Zahlen, Namen
+     und Belege in den Szenen sind erfundene Beispieldaten und so
+     beschriftet. -->
+<div class="beispiele" id="beispiele">
+
+  <!-- Eigene Symbole für die Apps in den Szenen. Bewusst keine Hersteller-
+       Logos: Der App-Name steht immer als Text daneben. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mail" viewBox="0 0 16 16"><path d="M2 3.8h12v8.6H2z"/><path d="M2.3 4.3L8 8.9l5.7-4.6"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 16 16"><path d="M9.2 1.6L4 9h3.5l-.7 5.4L12 7H8.5z"/></symbol>
+      <symbol id="i-frage" viewBox="0 0 16 16"><path d="M2.4 3.2h11.2v7.4H7.4L4.6 13v-2.4H2.4z"/><path d="M5.7 6.9l1.5 1.5 3.1-3.1"/></symbol>
+      <symbol id="i-ordner" viewBox="0 0 16 16"><path d="M2 4h4.2l1.3 1.7H14v6.9H2z"/></symbol>
+      <symbol id="i-tabelle" viewBox="0 0 16 16"><path d="M2.4 3.4h11.2v9.2H2.4z"/><path d="M2.4 6.5h11.2M6.4 6.5v6.1"/></symbol>
+      <symbol id="i-app" viewBox="0 0 16 16"><rect x="4.2" y="1.8" width="7.6" height="12.4" rx="1.4"/><path d="M6.4 5h3.2M6.4 7.4h3.2M7.3 11.7h1.4"/></symbol>
+    </defs>
+  </svg>
+  <div class="beispiele__head">
+    <div class="wrap">
+      <header class="sec__head">
+        <h2 class="h2 reveal">Drei Abläufe, <em>Schritt für Schritt.</em></h2>
+        <p class="lede lede--wide reveal" style="--d:.06s">
+          Berichtswesen, Freigaben und Erfassung, jeweils an einem Beispiel mit erfundenen Daten.
+        </p>
+      </header>
+    </div>
+  </div>
+
+<!-- ══════════ BERICHT — Quellen · Modell · Bericht ══════════ -->
+<section class="szene szene--bericht" id="bericht" data-szene="bericht">
+  <div class="szene__sticky">
+    <div class="wrap szene__inner">
+
+      <h3 class="h2 szene__title">
+        <span data-act="0">Die Zahlen liegen <em>überall.</em></span>
+        <span data-act="1">Ein Modell führt sie <em>zusammen.</em></span>
+        <span data-act="2">Der Bericht steht <em>von selbst.</em></span>
+      </h3>
+
+      <div class="szene__stage" data-stage>
+        <div class="szene__body" data-body>
+
+          <svg class="szene__wires" data-wires aria-hidden="true"></svg>
+
+          <div class="szene__pipe">
+
+            <!-- data-x/-y = Lage im ersten Akt als Anteil der Strecke (Desktop),
+                 data-mx/-my = dasselbe fürs Handy, data-r = Drehung in Grad. -->
+            <ol class="sources" aria-label="Datenquellen">
+              <li class="src" data-src data-x=".15" data-y=".16" data-r="-7" data-mx=".29" data-my=".06">
+                <span class="src__type">Excel</span>
+                <span class="src__name src__name--file">Umsatz_v4.xlsx</span>
+              </li>
+              <li class="src" data-src data-x=".66" data-y=".22" data-r="5" data-mx=".70" data-my=".30">
+                <span class="src__type">ERP</span>
+                <span class="src__name">Aufträge</span>
+              </li>
+              <li class="src" data-src data-x=".42" data-y=".58" data-r="-4" data-mx=".30" data-my=".52">
+                <span class="src__type">SharePoint</span>
+                <span class="src__name">Reklamationen</span>
+              </li>
+              <li class="src" data-src data-x=".86" data-y=".76" data-r="8" data-mx=".68" data-my=".74">
+                <span class="src__type">CRM</span>
+                <span class="src__name">Kunden</span>
+              </li>
+            </ol>
+
+            <div class="model" data-model style="--c:var(--fabric);--cp:var(--fabric-pure)">
+              <svg class="model__map" viewBox="0 0 160 92" aria-hidden="true">
+                <path class="link" pathLength="1" d="M38 24 L58 36"/>
+                <path class="link" pathLength="1" d="M122 24 L102 36"/>
+                <path class="link" pathLength="1" d="M38 68 L58 56"/>
+                <path class="link" pathLength="1" d="M122 68 L102 56"/>
+                <g class="dim" transform="translate(2 2)"><rect width="36" height="26" rx="5"/><path d="M0 9h36M7 15h22M7 20h13"/></g>
+                <g class="dim" transform="translate(122 2)"><rect width="36" height="26" rx="5"/><path d="M0 9h36M7 15h22M7 20h13"/></g>
+                <g class="dim" transform="translate(2 64)"><rect width="36" height="26" rx="5"/><path d="M0 9h36M7 15h22M7 20h13"/></g>
+                <g class="dim" transform="translate(122 64)"><rect width="36" height="26" rx="5"/><path d="M0 9h36M7 15h22M7 20h13"/></g>
+                <g class="fact" transform="translate(58 29)"><rect width="44" height="34" rx="6"/><path d="M0 11h44M8 18h28M8 24h28M8 29h17"/></g>
+              </svg>
+              <h4>Ein Datenmodell</h4>
+              <p>bereinigt, verknüpft, einmal definiert</p>
+              <span class="tool">Microsoft Fabric</span>
+            </div>
+
+            <article class="report" data-report style="--c:var(--bi);--cp:var(--bi-pure)">
+              <header class="report__head">
+                <span class="tool">Power BI</span>
+                <span class="report__fresh">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 6a4.2 4.2 0 1 1-1.3-3"/><path d="M10.4 1.4v2.1H8.3"/></svg>
+                  Aktualisiert Mo 06:00
+                </span>
+                <h4>Wochenbericht Vertrieb</h4>
+                <p class="report__meta">bis <span class="flip"><span aria-hidden="true">KW 48</span><span>KW 49</span></span> · Beispieldaten</p>
+              </header>
+
+              <dl class="kpis">
+                <div class="kpi" data-k>
+                  <dt>Umsatz</dt>
+                  <dd><span data-kpi data-from="250" data-a="412" data-b="438">438</span> <small>T€</small></dd>
+                </div>
+                <div class="kpi" data-k>
+                  <dt>Aufträge</dt>
+                  <dd><span data-kpi data-from="60" data-a="127" data-b="134">134</span></dd>
+                </div>
+                <div class="kpi" data-k>
+                  <dt>Liefertreue</dt>
+                  <dd><span data-kpi data-from="80" data-a="94.2" data-b="95.1" data-dec="1">95,1</span> <small>%</small></dd>
+                </div>
+              </dl>
+
+              <div class="report__body">
+                <figure>
+                  <figcaption>Umsatz je Kalenderwoche · T€</figcaption>
+                  <div class="chart__plot">
+                    <div class="chart__grid" aria-hidden="true">
+                      <span style="--y:0">0</span><span style="--y:200">200</span><span style="--y:400">400</span>
+                    </div>
+                    <div class="chart__clip">
+                      <ol class="chart__track">
+                        <li class="bar" data-bar style="--v:352"><b>352</b><i></i><span>41</span></li>
+                        <li class="bar" data-bar style="--v:381"><b>381</b><i></i><span>42</span></li>
+                        <li class="bar" data-bar style="--v:344"><b>344</b><i></i><span>43</span></li>
+                        <li class="bar" data-bar style="--v:398"><b>398</b><i></i><span>44</span></li>
+                        <li class="bar" data-bar style="--v:372"><b>372</b><i></i><span>45</span></li>
+                        <li class="bar" data-bar style="--v:405"><b>405</b><i></i><span>46</span></li>
+                        <li class="bar" data-bar style="--v:389"><b>389</b><i></i><span>47</span></li>
+                        <li class="bar" data-bar style="--v:412"><b>412</b><i></i><span>48</span></li>
+                        <li class="bar" data-bar style="--v:438"><b>438</b><i></i><span>49</span></li>
+                      </ol>
+                    </div>
+                  </div>
+                </figure>
+
+                <figure>
+                  <figcaption>Nach Produktgruppe · T€</figcaption>
+                  <ol class="rank">
+                    <li data-row style="--a:148;--b:156"><span>Pumpen</span><i></i><b data-rank data-a="148" data-b="156">156</b></li>
+                    <li data-row style="--a:121;--b:124"><span>Ventile</span><i></i><b data-rank data-a="121" data-b="124">124</b></li>
+                    <li data-row style="--a:86;--b:97"><span>Ersatzteile</span><i></i><b data-rank data-a="86" data-b="97">97</b></li>
+                    <li data-row style="--a:57;--b:61"><span>Service</span><i></i><b data-rank data-a="57" data-b="61">61</b></li>
+                  </ol>
+                </figure>
+              </div>
+            </article>
+
+          </div>
+
+          <p class="szene__foot"><span>Jeden Montag um 06:00 Uhr aktuell.</span> <span>Niemand trägt mehr Zahlen zusammen.</span></p>
+
+          <!-- Kopien und Nachfragen. data-to = Quelle, in der das Teil aufgeht. -->
+          <div class="szene__loose" aria-hidden="true">
+            <div class="loose loose--file" data-to="0" data-x=".37" data-y=".28" data-r="6" data-mx=".66" data-my=".14"><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>Kopie von Umsatz_v4 (2).xlsx</div>
+            <div class="loose loose--file" data-to="1" data-x=".80" data-y=".46" data-r="-5" data-m="0"><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>Auftraege_Export_alt.csv</div>
+            <div class="loose loose--mail" data-to="3" data-x=".17" data-y=".78" data-r="4" data-mx=".36" data-my=".90"><small><svg viewBox="0 0 14 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 1h12v9H1z"/><path d="M1 1.5l6 4.5 6-4.5"/></svg>Vertrieb</small><b>WG: Wer hat die aktuelle Kundenliste?</b></div>
+            <div class="loose loose--mail" data-to="2" data-x=".60" data-y=".86" data-r="-6" data-m="0"><small><svg viewBox="0 0 14 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 1h12v9H1z"/><path d="M1 1.5l6 4.5 6-4.5"/></svg>Qualität</small><b>AW: Zahlen für Montag?</b></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FREIGABE — Outlook · Power Automate · Teams · SharePoint ══════════ -->
+<section class="szene szene--kette" id="freigabe" data-kette>
+  <div class="szene__sticky">
+    <div class="wrap szene__inner">
+
+      <h3 class="h2 szene__title">
+        <span data-act="0">Eine Rechnung kommt <em>per E-Mail.</em></span>
+        <span data-act="1">Der Flow holt Mail und <em>Anhänge.</em></span>
+        <span data-act="2">Er fragt nach der <em>Freigabe.</em></span>
+        <span data-act="3">Und legt alles <em>richtig ab.</em></span>
+      </h3>
+
+      <div class="szene__stage" data-stage>
+        <div class="szene__body" data-body>
+
+          <svg class="szene__wires" data-wires aria-hidden="true"></svg>
+
+          <div class="kette__pipe">
+
+            <article class="app app--outlook" data-app>
+              <header class="app__head">
+                <svg class="app__icon appi appi--neutral" aria-hidden="true"><use href="#i-mail"/></svg>
+                <span class="app__name">Outlook</span>
+                <span class="app__where">Posteingang</span>
+                <span class="app__state"><span data-unread>2</span> ungelesen</span>
+              </header>
+              <div class="app__body">
+                <ol class="mails">
+                  <li class="mail mail--pick" data-mail>
+                    <div class="mail__in">
+                      <span class="mail__dot" aria-hidden="true"></span>
+                      <div>
+                        <b>Muster GmbH</b>
+                        <span class="mail__subj">Rechnung RE-2041</span>
+                        <span class="mail__att">
+                          <span class="pill" data-pill><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>RE-2041.pdf</span>
+                          <span class="pill" data-pill><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>Lieferschein.pdf</span>
+                        </span>
+                      </div>
+                      <time>09:12</time>
+                    </div>
+                  </li>
+                  <li class="mail" data-mail>
+                    <div class="mail__in">
+                      <span class="mail__dot" aria-hidden="true"></span>
+                      <div><b>Vertrieb</b><span class="mail__subj">Angebot AN-318</span></div>
+                      <time>09:04</time>
+                    </div>
+                  </li>
+                  <li class="mail">
+                    <div class="mail__in">
+                      <span class="mail__dot mail__dot--read" aria-hidden="true"></span>
+                      <div><b>Kundenservice</b><span class="mail__subj">Reklamation P-204</span></div>
+                      <time>08:47</time>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </article>
+
+            <article class="app app--flow" data-app>
+              <header class="app__head">
+                <svg class="app__icon appi appi--flow" aria-hidden="true"><use href="#i-flow"/></svg>
+                <span class="app__name">Power Automate</span>
+                <span class="app__where">Rechnungseingang</span>
+                <span class="app__state"><span data-state>4 von 4</span><svg class="okm" style="--t:var(--done)" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></span>
+              </header>
+              <div class="app__body">
+                <ol class="fsteps">
+                  <li class="fstep" data-step><svg class="appi appi--neutral" role="img" aria-label="Outlook"><use href="#i-mail"/></svg><span>Wenn eine neue E-Mail eintrifft</span><svg class="okm" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></li>
+                  <li class="fstep" data-step><svg class="appi appi--neutral" role="img" aria-label="SharePoint"><use href="#i-ordner"/></svg><span>Anhänge im Ordner „Eingang“ speichern</span><svg class="okm" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></li>
+                  <li class="fstep" data-step><svg class="appi appi--neutral" role="img" aria-label="Teams"><use href="#i-frage"/></svg><span>Genehmigung starten und warten</span><svg class="okm" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></li>
+                  <li class="fstep" data-step><svg class="appi appi--neutral" role="img" aria-label="SharePoint"><use href="#i-ordner"/></svg><span>Dateien nach „Freigegeben“ verschieben</span><svg class="okm" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></li>
+                </ol>
+              </div>
+            </article>
+
+            <div class="kette__col">
+              <article class="app app--teams" data-app>
+                <header class="app__head">
+                  <svg class="app__icon appi appi--neutral" aria-hidden="true"><use href="#i-frage"/></svg>
+                  <span class="app__name">Teams</span>
+                  <span class="app__where">Genehmigungen</span>
+                  <span class="app__state"><svg class="okm" style="--t:var(--done)" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></span>
+                </header>
+                <div class="app__body">
+                  <div class="approve__doc">
+                    <svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>
+                    <div><b>Rechnung RE-2041 freigeben?</b><span>Muster GmbH · 2.380,00 € · Beispiel</span></div>
+                  </div>
+                  <div class="approve__actions" aria-hidden="true">
+                    <span class="fakebtn fakebtn--go"><span class="tick"><span>Genehmigen</span><span>Genehmigt</span></span><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.8l2.6 2.6 5.4-5.6"/></svg></span>
+                    <span class="fakebtn fakebtn--no">Ablehnen</span>
+                    <span class="cursor">
+                      <svg viewBox="0 0 17 17"><path d="M2 1.5l12.5 5.2-5.3 1.9-1.9 5.4z" fill="#101215" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                      <span class="cursor__tag">Abteilungsleitung</span>
+                    </span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="app app--sp" data-app>
+                <header class="app__head">
+                  <svg class="app__icon appi appi--neutral" aria-hidden="true"><use href="#i-ordner"/></svg>
+                  <span class="app__name">SharePoint</span>
+                  <span class="app__where">Dokumente › Rechnungen</span>
+                  <span class="app__state"><svg class="okm" style="--t:var(--done)" viewBox="0 0 14 14" aria-hidden="true"><circle class="ring" cx="7" cy="7" r="6.3"/><circle class="dot" cx="7" cy="7" r="7"/><path pathLength="1" d="M4 7.3l2.1 2.1L10 5.1"/></svg></span>
+                </header>
+                <div class="app__body">
+                  <div class="sp">
+                    <div class="sp__folder"><svg viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M1 2.5h5l1.5 2H15v8H1z"/></svg>Eingang<b data-c0>0</b></div>
+                    <div class="sp__slot"><span style="opacity:var(--mv)">leer</span></div>
+                    <div class="sp__folder"><svg viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M1 2.5h5l1.5 2H15v8H1z"/></svg>Freigegeben<b data-c1>2</b></div>
+                    <div class="sp__slot"><span style="opacity:calc(1 - var(--mv))">leer</span></div>
+                    <ul class="sp__files">
+                      <li><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>RE-2041.pdf<span>freigegeben</span></li>
+                      <li><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>Lieferschein.pdf<span>freigegeben</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+
+          <p class="szene__foot"><span>Ein Klick von einem Menschen.</span> <span>Den Rest erledigt der Flow.</span></p>
+
+          <div class="kette__fly" aria-hidden="true">
+            <span class="chip" data-chip><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>RE-2041.pdf</span>
+            <span class="chip" data-chip><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>Lieferschein.pdf</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ERFASSUNG — Papier · App · Tabelle ══════════ -->
+<section class="szene szene--erfassung" id="erfassung" data-szene="erfassung">
+  <div class="szene__sticky">
+    <div class="wrap szene__inner">
+
+      <h3 class="h2 szene__title">
+        <span data-act="0">Erfasst wird noch <em>auf Papier.</em></span>
+        <span data-act="1">Eine App fragt nur <em>das Nötige.</em></span>
+        <span data-act="2">Gespeichert ist <em>sofort.</em></span>
+      </h3>
+
+      <div class="szene__stage" data-stage>
+        <div class="szene__body" data-body>
+
+          <svg class="szene__wires" data-wires aria-hidden="true"></svg>
+
+          <div class="szene__pipe">
+
+            <ol class="sources" aria-label="Bisherige Erfassung">
+              <li class="src" data-src data-x=".16" data-y=".18" data-r="-6" data-mx=".30" data-my=".07">
+                <span class="src__type">Papierformular</span>
+                <span class="src__name">Prüfprotokoll</span>
+              </li>
+              <li class="src" data-src data-x=".64" data-y=".16" data-r="7" data-mx=".69" data-my=".29">
+                <span class="src__type">Notizzettel</span>
+                <span class="src__name">P-204 leckt!</span>
+              </li>
+              <li class="src" data-src data-x=".40" data-y=".62" data-r="-4" data-mx=".31" data-my=".51">
+                <span class="src__type">Foto auf dem Handy</span>
+                <span class="src__name src__name--file">IMG_0412.jpg</span>
+              </li>
+              <li class="src" data-src data-x=".85" data-y=".72" data-r="5" data-mx=".68" data-my=".73">
+                <span class="src__type">Excel</span>
+                <span class="src__name src__name--file">Prüfliste_neu.xlsx</span>
+              </li>
+            </ol>
+
+            <div class="model model--phone" data-model style="--c:var(--apps);--cp:var(--apps-pure)">
+              <div class="phone">
+                <header class="app__head">
+                  <svg class="app__icon appi appi--apps" aria-hidden="true"><use href="#i-app"/></svg>
+                  <span class="app__name">Power Apps</span>
+                  <span class="app__where">Prüfung</span>
+                </header>
+                <div class="phone__form">
+                  <div class="field" style="--a:var(--a1)"><span>Anlage</span><b><span class="type">P-204 · Pumpe</span></b></div>
+                  <div class="field field--photo" style="--a:var(--a2)"><span>Foto</span><b><span class="thumb"><svg viewBox="0 0 13 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M1 10l3.5-5 2.5 3 1.5-2 3.5 4z"/><circle cx="9.5" cy="2.5" r="1.2"/></svg></span><span>1 Foto</span></b></div>
+                  <div class="field field--wide" style="--a:var(--a3)"><span>Befund</span><b><span class="type">Leckage an der Dichtung</span></b></div>
+                  <div class="approve__actions" aria-hidden="true">
+                    <span class="fakebtn fakebtn--go"><span class="tick"><span>Speichern</span><span>Gespeichert</span></span><svg viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.8l2.6 2.6 5.4-5.6"/></svg></span>
+                    <span class="tap"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <article class="report report--list" data-report style="--c:var(--apps);--cp:var(--apps-pure)">
+              <header class="app__head">
+                <svg class="app__icon appi appi--neutral" aria-hidden="true"><use href="#i-tabelle"/></svg>
+                <span class="app__name">Dataverse</span>
+                <span class="app__where">Tabelle: Prüfungen · Beispiel</span>
+                <span class="app__state"><span data-count>4</span> Einträge</span>
+              </header>
+              <ol class="list">
+                <li class="lrow lrow--head" aria-hidden="true"><div class="lrow__in"><span>Anlage</span><span>Befund</span><span>Erfasst</span></div></li>
+                <li class="lrow lrow--new"><div class="lrow__in"><span>P-204</span><span>Leckage an der Dichtung</span><span>gerade eben</span></div></li>
+                <li class="lrow"><div class="lrow__in"><span>P-117</span><span>ohne Befund</span><span>gestern</span></div></li>
+                <li class="lrow"><div class="lrow__in"><span>K-031</span><span>Filter getauscht</span><span>gestern</span></div></li>
+                <li class="lrow lrow--more"><div class="lrow__in"><span>P-088</span><span>ohne Befund</span><span>Montag</span></div></li>
+              </ol>
+            </article>
+
+          </div>
+
+          <p class="szene__foot"><span>Einmal erfasst, direkt vor Ort.</span> <span>Niemand tippt etwas ab.</span></p>
+
+          <div class="szene__loose" aria-hidden="true">
+            <div class="loose loose--mail" data-to="0" data-x=".38" data-y=".30" data-r="5" data-mx=".66" data-my=".13"><small><svg viewBox="0 0 14 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 1h12v9H1z"/><path d="M1 1.5l6 4.5 6-4.5"/></svg>Qualität</small><b>Wo ist das Protokoll von gestern?</b></div>
+            <div class="loose loose--file" data-to="3" data-x=".62" data-y=".88" data-r="-5" data-mx=".34" data-my=".90"><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>Prüfliste_alt (2).xlsx</div>
+            <div class="loose loose--file" data-to="2" data-x=".16" data-y=".78" data-r="6" data-m="0"><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 1h7.5L13 4.5V17H2z"/><path d="M9.5 1v3.5H13"/></svg>IMG_0398.jpg</div>
+            <div class="loose loose--mail" data-to="1" data-x=".84" data-y=".40" data-r="-4" data-m="0"><small><svg viewBox="0 0 14 11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M1 1h12v9H1z"/><path d="M1 1.5l6 4.5 6-4.5"/></svg>Instandhaltung</small><b>Bis Freitag abtippen</b></div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <!-- Wechsel zwischen den Beispielen, erscheint nur innerhalb der Szenen -->
+  <nav class="cluster" data-cluster aria-label="Beispiele" hidden>
+    <a href="#bericht" style="--cp:var(--bi-pure)">Berichtswesen</a>
+    <a href="#freigabe" style="--cp:var(--flow-pure)">Freigaben</a>
+    <a href="#erfassung" style="--cp:var(--apps-pure)">Erfassung</a>
+  </nav>
+</div>
 
 <!-- ══════════ VORGEHEN ══════════ -->
 <section class="process" id="vorgehen">
@@ -518,7 +924,8 @@
   </div>
 </footer>
 
-<script src="main.js?v=20261204b" defer></script>
+<script src="main.js?v=20261205" defer></script>
+<script src="szenen.js?v=20261205" defer></script>
 <script data-goatcounter="https://resultech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

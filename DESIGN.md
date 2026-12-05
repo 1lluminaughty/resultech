@@ -171,6 +171,11 @@ Farbschleier. Ein `--x-pure` hinter Text ist immer falsch.
 neuer Buntwert wird nur mit einem neuen Produkt eingeführt, nie für einen neuen
 Anlass.
 
+**Die Symbol-Regel.** In den Beispiel-Szenen der Startseite tragen Karten, die
+eine App zeigen, ein eigenes kleines Symbol (22px) mit dem App-Namen daneben.
+Keine Hersteller-Logos. Die Farbregel gilt auch hier: neutral für Outlook, Teams,
+SharePoint und Dataverse, Produktfarbe nur für Power Automate und Power Apps.
+
 ## Typography
 
 **Display Font:** Manrope (mit `-apple-system`, `Segoe UI`, `sans-serif`)
@@ -348,6 +353,17 @@ Produkt meint.
 Der Grundzustand ist der fertige Ablauf. Ohne JavaScript und bei
 `prefers-reduced-motion` steht er statisch da, mit allen drei Überschriftzeilen
 untereinander.
+
+### Beispiel-Szenen
+
+Nach den Leistungen folgen drei Szenen in derselben Technik, je eine pro
+Produkt: Berichtswesen (Power BI, Gold), Freigaben (Power Automate, Blau),
+Erfassung (Power Apps, Violett). Jede erzählt denselben Dreischritt: Was heute
+verstreut liegt, was das Produkt übernimmt, was am Ende dasteht. Farbe erscheint
+nur an dem, was das Produkt tut (Leitungspunkte, aktiver Schritt, Haken,
+Farbschleier). Alle Inhalte sind erfundene Beispieldaten und so beschriftet. Ein
+schwebender Wechsler am unteren Rand zeigt auf dem Desktop, in welchem Beispiel
+man ist.
 
 ## Do's and Don'ts
 
