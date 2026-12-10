@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://resultech.de/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://resultech.de/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://resultech.de/leistungen/power-bi.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://resultech.de/leistungen/power-automate.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://resultech.de/leistungen/power-apps.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://resultech.de/leistungen/microsoft-fabric.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://resultech.de/blog/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://resultech.de/blog/power-bi-oder-fabric.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://resultech.de/blog/was-kostet-ein-manueller-prozess.html</loc><lastmod>2026-12-04</lastmod></url>

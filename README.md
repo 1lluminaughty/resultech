@@ -9,6 +9,8 @@ main.js                   Intro, Navigation, Reveals, Scroll-Animation, Lesefort
 szenen.css, szenen.js     die drei Beispiel-Szenen der Startseite (nur dort geladen)
 blog/index.html           Blog-Übersicht
 blog/<artikel>.html       je ein Artikel
+leistungen/<produkt>.html je eine Seite pro Leistung (Power BI, Power Automate,
+                          Power Apps, Microsoft Fabric), mit FAQ
 impressum.html            Anbieterkennzeichnung
 datenschutz.html          Datenschutzerklärung
 404.html                  Fehlerseite, von GitHub Pages automatisch ausgeliefert
@@ -18,7 +20,7 @@ brand/                    Logo-Vorlagen (SVG)
 fonts/                    Manrope und IBM Plex Mono, lokal
 ```
 
-Sieben HTML-Seiten. Nav und Footer sind in jeder dupliziert.
+Elf HTML-Seiten. Nav und Footer sind in jeder dupliziert.
 
 ## Lokal ansehen
 
@@ -37,7 +39,7 @@ die Domain steht in `CNAME`. Ein Push auf `main` ist damit die Veröffentlichung
 Ein Build-Kommando gibt es nicht.
 
 **Nach jeder Änderung an `styles.css` oder `main.js`** die Versionsnummer in allen
-acht HTML-Dateien hochzählen: `styles.css?v=…` im `<head>` und `main.js?v=…` am
+elf HTML-Dateien hochzählen: `styles.css?v=…` im `<head>` und `main.js?v=…` am
 Seitenende. Für `szenen.css` und `szenen.js` gilt dasselbe, sie stehen nur in
 `index.html`. Üblich ist das Datum (`?v=20261204`, bei mehreren Ständen am Tag mit
 angehängtem Buchstaben). GitHub Pages lässt Browser jede Datei zehn Minuten
@@ -127,12 +129,28 @@ Die Absatzabstände regelt `.prose > * + *`. Deshalb **kein** `margin` an `p` se
 das überschreibt die Regel und die Absätze kleben aneinander.
 
 Nav und Footer sind in jeder Datei dupliziert — bei einer Änderung an der Navigation
-also in allen sieben HTML-Dateien nachziehen. Die Blöcke sind bis auf drei Dinge
+also in allen elf HTML-Dateien nachziehen. Die Blöcke sind bis auf drei Dinge
 wortgleich: die relativen Pfade (`../` in `blog/`), `aria-current="page"` am
 Blog-Link der Blog-Übersicht und die Klasse `stuck`, die auf der Startseite fehlt,
 weil die Kopfzeile dort erst beim Scrollen ihren Hintergrund bekommt. Ab etwa zwanzig Artikeln lohnt der Umstieg
 auf einen Generator (Eleventy oder Astro); dann können Kopf und Fuß in ein Layout
 wandern.
+
+## Leistungsseiten und häufige Fragen
+
+Jede Leistung hat eine eigene Seite unter `leistungen/`, aufgebaut wie ein
+Blogartikel (gleiche Klassen, Akzentfarbe über `<body style="--a:…">`). Am Ende
+steht ein Abschnitt „Häufige Fragen". Die Startseite hat zusätzlich die Sektion
+`#faq` mit allgemeinen Fragen.
+
+**Fragen und Antworten stehen doppelt:** sichtbar im Text und als `FAQPage` in den
+strukturierten Daten im `<head>`. Wer eine Antwort ändert, ändert beide Stellen,
+sonst widersprechen sich Seite und Suchmaschinen-Daten.
+
+Die strukturierten Daten der Startseite beschreiben resultech als
+`ProfessionalService` mit Adresse, Einzugsgebiet, Personen, Zertifizierung und
+Verweisen auf die vier Leistungsseiten. Die Telefonnummer steht dort bewusst nicht,
+weil sie sonst im Klartext im HTML läge.
 
 ## Scroll-Animation „Ablauf"
 

@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": "ProfessionalService",
       "@id": "https://resultech.de/#organisation",
       "name": "resultech",
       "legalName": "Resultech GbR",
@@ -38,11 +38,102 @@
       "email": "info@resultech.de",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "Webergasse 14",
         "postalCode": "85072",
         "addressLocality": "Eichstätt",
+        "addressRegion": "Bayern",
         "addressCountry": "DE"
       },
-      "description": "Aus Montagsberichten, Freigabe-Mails und Excel-Listen werden Abläufe, die von selbst laufen. Beratung und Umsetzung auf der Power Platform, mit Übergabe an Ihr Team."
+      "description": "Aus Montagsberichten, Freigabe-Mails und Excel-Listen werden Abläufe, die von selbst laufen. Beratung und Umsetzung auf der Power Platform, mit Übergabe an Ihr Team.",
+      "areaServed": [
+        {
+          "@type": "State",
+          "name": "Bayern"
+        },
+        {
+          "@type": "Country",
+          "name": "Deutschland"
+        },
+        {
+          "@type": "Country",
+          "name": "Österreich"
+        },
+        {
+          "@type": "Country",
+          "name": "Schweiz"
+        }
+      ],
+      "knowsAbout": [
+        "Microsoft Power BI",
+        "Microsoft Power Automate",
+        "Microsoft Power Apps",
+        "Microsoft Fabric",
+        "Microsoft Power Platform",
+        "Prozessautomatisierung",
+        "Datenmodellierung",
+        "DAX"
+      ],
+      "member": [
+        {
+          "@type": "Person",
+          "name": "Mathias Eff",
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+            "credentialCategory": "Zertifizierung",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Microsoft"
+            }
+          }
+        },
+        {
+          "@type": "Person",
+          "name": "Lukas Rebbert"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Leistungen",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://resultech.de/leistungen/power-bi.html#leistung",
+              "@type": "Service",
+              "name": "Power-BI-Beratung für den Mittelstand",
+              "url": "https://resultech.de/leistungen/power-bi.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://resultech.de/leistungen/power-automate.html#leistung",
+              "@type": "Service",
+              "name": "Prozesse automatisieren mit Power Automate",
+              "url": "https://resultech.de/leistungen/power-automate.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://resultech.de/leistungen/power-apps.html#leistung",
+              "@type": "Service",
+              "name": "Power Apps, die im Alltag ankommen",
+              "url": "https://resultech.de/leistungen/power-apps.html"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://resultech.de/leistungen/microsoft-fabric.html#leistung",
+              "@type": "Service",
+              "name": "Microsoft Fabric als Fundament",
+              "url": "https://resultech.de/leistungen/microsoft-fabric.html"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "WebSite",
@@ -53,12 +144,66 @@
       "publisher": {
         "@id": "https://resultech.de/#organisation"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Für welche Unternehmen arbeitet resultech?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Für mittelständische Unternehmen, die Microsoft 365 bereits nutzen und manuelle Abläufe, Excel-Berichte oder Papierformulare durch Power BI, Power Automate, Power Apps oder Microsoft Fabric ablösen wollen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Arbeitet resultech vor Ort oder remote?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beides. Vor Ort arbeiten wir in Eichstätt, Ingolstadt und ganz Bayern, remote in Deutschland, Österreich und der Schweiz. Workshops finden gern vor Ort statt, die Umsetzung läuft meist remote."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet ein Projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Das hängt vom Ablauf, der Zahl der beteiligten Systeme und den nötigen Lizenzen ab. Deshalb bewerten wir jedes Vorhaben in der Standortbestimmung in Stunden und Euro, bevor gebaut wird. So entscheiden Sie mit einer Rechnung statt mit einer Schätzung. Das Erstgespräch ist kostenfrei und unverbindlich."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie lange dauert ein Projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Standortbestimmung dauert ein bis zwei Wochen, ein erster Pilot mit echtem Nutzen vier bis sechs Wochen. Danach entscheiden Sie mit Erfahrung, wie es weitergeht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Brauchen wir zusätzliche Microsoft-Lizenzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nicht immer. Viele Abläufe lassen sich mit den Power-Platform-Funktionen umsetzen, die in Microsoft 365 enthalten sind. Zusätzliche Lizenzen braucht es etwa für Premium-Konnektoren, Dataverse oder das Teilen von Power-BI-Berichten. Lizenziert wird nur, was gebraucht wird."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert nach dem Projekt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wir übergeben mit Dokumentation, Schulung und Betriebskonzept. Ihre Key-User bauen danach selbst weiter. Für schwierige Fälle bleiben wir als Rückfallebene ansprechbar."
+          }
+        }
+      ],
+      "@id": "https://resultech.de/#faq"
     }
   ]
 }
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261205">
+<link rel="stylesheet" href="styles.css?v=20261210">
 <link rel="stylesheet" href="szenen.css?v=20261205">
 </head>
 <body id="top">
@@ -294,6 +439,7 @@
           <li>Ablösung gewachsener Excel-Berichte</li>
         </ul>
         <a class="link-arrow" href="#bericht">Beispiel Berichtswesen ansehen<span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="leistungen/power-bi.html">Mehr zu Power BI<span aria-hidden="true">→</span></a>
       </article>
 
       <article class="svc reveal" id="power-automate" style="--d:.07s" data-accent="flow">
@@ -312,6 +458,7 @@
           <li>Monitoring &amp; Fehlerkonzept</li>
         </ul>
         <a class="link-arrow" href="#freigabe">Beispiel Freigabe ansehen<span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="leistungen/power-automate.html">Mehr zu Power Automate<span aria-hidden="true">→</span></a>
       </article>
 
       <article class="svc reveal" id="power-apps" style="--d:.14s" data-accent="apps">
@@ -330,6 +477,7 @@
           <li>Schulung und Übergabe ans Team</li>
         </ul>
         <a class="link-arrow" href="#erfassung">Beispiel Erfassung ansehen<span aria-hidden="true">↓</span></a>
+        <a class="link-arrow" href="leistungen/power-apps.html">Mehr zu Power Apps<span aria-hidden="true">→</span></a>
       </article>
 
       <article class="svc reveal" id="fabric" style="--d:.21s" data-accent="fabric">
@@ -347,6 +495,7 @@
           <li>Semantische Modelle &amp; Copilot</li>
           <li>Kapazitäts- und Kostensteuerung</li>
         </ul>
+        <a class="link-arrow" href="leistungen/microsoft-fabric.html">Mehr zu Microsoft Fabric<span aria-hidden="true">→</span></a>
       </article>
     </div>
 
@@ -851,6 +1000,43 @@
   </div>
 </section>
 
+<!-- ══════════ HÄUFIGE FRAGEN ══════════
+     Dieselben Fragen stehen als FAQPage in den strukturierten Daten im
+     <head>. Bei Änderungen beides anpassen. -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <header class="sec__head">
+      <h2 class="h2 reveal">Häufige <em>Fragen.</em></h2>
+    </header>
+    <div class="faq__list reveal">
+      <details class="faq__item">
+        <summary>Für welche Unternehmen arbeitet resultech?</summary>
+        <p>Für mittelständische Unternehmen, die Microsoft 365 bereits nutzen und manuelle Abläufe, Excel-Berichte oder Papierformulare durch Power BI, Power Automate, Power Apps oder Microsoft Fabric ablösen wollen.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Arbeitet resultech vor Ort oder remote?</summary>
+        <p>Beides. Vor Ort arbeiten wir in Eichstätt, Ingolstadt und ganz Bayern, remote in Deutschland, Österreich und der Schweiz. Workshops finden gern vor Ort statt, die Umsetzung läuft meist remote.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Was kostet ein Projekt?</summary>
+        <p>Das hängt vom Ablauf, der Zahl der beteiligten Systeme und den nötigen Lizenzen ab. Deshalb bewerten wir jedes Vorhaben in der Standortbestimmung in Stunden und Euro, bevor gebaut wird. So entscheiden Sie mit einer Rechnung statt mit einer Schätzung. Das Erstgespräch ist kostenfrei und unverbindlich.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Wie lange dauert ein Projekt?</summary>
+        <p>Die Standortbestimmung dauert ein bis zwei Wochen, ein erster Pilot mit echtem Nutzen vier bis sechs Wochen. Danach entscheiden Sie mit Erfahrung, wie es weitergeht.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Brauchen wir zusätzliche Microsoft-Lizenzen?</summary>
+        <p>Nicht immer. Viele Abläufe lassen sich mit den Power-Platform-Funktionen umsetzen, die in Microsoft 365 enthalten sind. Zusätzliche Lizenzen braucht es etwa für Premium-Konnektoren, Dataverse oder das Teilen von Power-BI-Berichten. Lizenziert wird nur, was gebraucht wird.</p>
+      </details>
+      <details class="faq__item">
+        <summary>Was passiert nach dem Projekt?</summary>
+        <p>Wir übergeben mit Dokumentation, Schulung und Betriebskonzept. Ihre Key-User bauen danach selbst weiter. Für schwierige Fälle bleiben wir als Rückfallebene ansprechbar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════ KONTAKT / CTA ══════════ -->
 <section class="cta" id="kontakt">
   <div class="cta__glow" aria-hidden="true"></div>
@@ -897,10 +1083,10 @@
     <nav class="foot__cols" aria-label="Footer">
       <div>
         <h3>Leistungen</h3>
-        <a href="#power-bi">Power BI</a>
-        <a href="#power-automate">Power Automate</a>
-        <a href="#power-apps">Power Apps</a>
-        <a href="#fabric">Microsoft Fabric</a>
+        <a href="leistungen/power-bi.html">Power BI</a>
+        <a href="leistungen/power-automate.html">Power Automate</a>
+        <a href="leistungen/power-apps.html">Power Apps</a>
+        <a href="leistungen/microsoft-fabric.html">Microsoft Fabric</a>
       </div>
       <div>
         <h3>Unternehmen</h3>
